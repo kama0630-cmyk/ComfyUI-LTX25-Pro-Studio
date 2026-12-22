@@ -1,0 +1,31 @@
+NOTICE
+======
+
+ComfyUI-LTX25-Pro-Studio
+Copyright (c) 2026 Kama Pro Studio
+
+1. Scope of MIT License
+   The Python controller code, JavaScript UI extension, documentation, and
+   workflow JSON files in this repository are licensed under the MIT License
+   (see LICENSE). No model weights, LoRAs, or third-party node source code are
+   bundled or redistributed by this repository.
+
+2. Upstream LTX-2.5 Model Terms
+   The included workflow targets models published at:
+     https://huggingface.co/Lightricks/LTX-2.5
+   Those weights are governed by the upstream LTX-2.x Community License (not
+   the MIT License), including any applicable commercial revenue threshold
+   (review the current upstream license text), AI-generated content disclosure
+   requirements, and metadata/provenance preservation obligations.
+
+3. Third-Party Nodes and Optional Models
+   See THIRD_PARTY.md for upstream references and license summaries for
+   required and optional custom nodes (including ComfyUI-KJNodes,
+   ComfyUI-VideoHelperSuite, rgthree-comfy, comfyui_controlnet_aux, and
+   ComfyUI-ReActor) and optional models (including SeedVR2, ACE-Step 1.5,
+   RAFT, and RIFE v4.26).
+
+4. User Responsibility
+   By downloading and running any upstream model or third-party node, you are
+   solely responsible for reviewing and complying with all applicable license
+   terms, acceptable-use policies, and local laws.

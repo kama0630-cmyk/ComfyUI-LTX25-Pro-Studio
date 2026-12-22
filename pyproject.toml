@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-ltx25-pro-studio"
+version = "1.0.0"
+description = "Top-centralized LED-cockpit studio pack with 19 modular controllers for LTX-2.5 hybrid workflows: built-in Interactive 3D Virtual Stage (Camera A->B) & 3D Light Sphere Director, 8 modes (T2V/I2V/FLF/Loop/A2V/Multi-Keyframe/Ingredients/V2V Control), 5-preset Sigma/CRF deck, raw multilingual DialogueDirector, VoiceLock, ContinueLoader, sol-attn acceleration, native 2x spatial + temporal upscaling, 3-layer anti-flicker, 48kHz audio master, SmartFaceBlend, ShotHandoff, and optional SeedVR2 2x VSR."
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/kama0630-cmyk/ComfyUI-LTX25-Pro-Studio"
+
+[tool.comfy]
+PublisherId = "kama0630"
+DisplayName = "ComfyUI LTX-2.5 Pro Studio"
+Icon = ""

@@ -1,0 +1,8900 @@
+{
+  "id": "c0f2b9a1-2525-4e10-9a02-ltx25en00002",
+  "revision": 0,
+  "last_node_id": 999,
+  "last_link_id": 188,
+  "nodes": [
+    {
+      "id": 901,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -480
+      ],
+      "size": [
+        885,
+        400
+      ],
+      "flags": {},
+      "order": 901,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "📖 [Guide 1] 8 One-Click Input Modes & Top Cockpit Flow",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## LTX-2.5 Master Studio v1.0 (Pro Hybrid) — Top 1-Screen Cockpit\n**Left (Input & 8 Modes) -> Center (Control Tower STEP 1–5) -> Right (Output Preview) -> Far Right (Options A–E)**\n\n- **1: T2V** / **2: I2V (Default)** / **3: FLF** / **4: Loop** / **5: A2V Lipsync** / **6: Multi-Keyframe**\n- **7: Ingredients (`Char+Setting`)**: Auto-assembles `[M-1]` close-up + `[M-2]` full-body + `[M-3]` setting into a `768×448` grid and refines Stage 2 at `1536×896`\n- **8: V2V Control (`Raw / Pose / Depth / Canny`)**: `[M-V]` reference video + `[M-V0]` Lazy control router (zero overhead in Modes 1–7)\n- **Dialogue Director (`[STEP 2b]`)**: Default language `Auto`; preserves raw native dialogue (9 languages) straight into Gemma 4 with zero external translator API.\n- **3D Stage & Light Director (`[STEP 2c]`)**: **Interactive 3D Virtual Stage (drag Camera A→B trajectory, lens, elevation) + 3D Light Sphere (drag key light, temp, intensity, rim)** + **live prompt preview bar** + `Framing Guard` (**ON by default**) + `camera_path_json` output. `Dual 2P` automatically shows 2 figures."
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e272e"
+    },
+    {
+      "id": 902,
+      "type": "MarkdownNote",
+      "pos": [
+        915,
+        -480
+      ],
+      "size": [
+        885,
+        400
+      ],
+      "flags": {},
+      "order": 902,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "📖 [Guide 2] 5-Sigma/CRF Presets · 4-Way Accel/Speech Router · Fast Draft",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 5-Sigma/CRF Presets · 4-Way Accel/Speech Router · Fast Draft\n- **PresetDeck (`[STEP 1]`)**:\n  - `Fast 3st` *(New Default · Official Blueprint)*: `3-step Distilled` + **`euler_ancestral`** + `CRF 18` for peak sharpness & speed\n  - `Cinema 8st`: `8-step Smooth S2` + `CRF 18` for dialogue-focused shots\n  - `Crisp 6st` (`CRF 14`): Sharp texture for subtle-motion shots\n  - `Action 8st` (`CRF 18`): Balanced high-motion speed ramps\n  - `Pro / Dev`: Full manual unlock of `S1/S2` samplers, sigmas, Dual CFG, and `CRF (0–45)`\n- **Accel/Speech Router (`[STEP 5b]`)**: **`Pure Clean (Dense · Default)`** / `Balanced (FFN+sol-attn Boost)` / `NAG Pro` / `Pure Native`\n- **Fast Clear Preview**: Pair `Fast 3st` + `Stage 1 Fast` for rapid full-clarity drafts inside `[OUT-2]` (zero mosaic overflow)"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e272e"
+    },
+    {
+      "id": 903,
+      "type": "MarkdownNote",
+      "pos": [
+        1830,
+        -480
+      ],
+      "size": [
+        885,
+        400
+      ],
+      "flags": {},
+      "order": 903,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "📖 [Guide 3] 3-Layer Anti-Flicker · Dual CropGuides · AV-Extend Continue",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 3-Layer Anti-Flicker · Dual CropGuides · AV-Extend Continue\n1. **Sampling**: Deterministic `euler` + 5-preset sigma bank (independent Stage 1 & 2 samplers)\n2. **Dual CropGuides + Decode**: `LTXVCropGuides` after both stages + `VAEDecodeTiled(temporal_size=128, overlap=16)`\n3. **Post-Process**: `LTX25StudioTemporalDeflicker` (4×4 spatial smoothing + motion-adaptive 4-frame pulse suppression)\n\n## Multi-Shot Chaining (`[STEP 5c]` Continue + `[Option F]` Voice Lock)\n- Save a shot with `[OUT-1] ShotHandoff`, then toggle `enable_continue=True` on the next shot to auto-load `last.png` and lock the speaker voice via `[Option F] LTXVReferenceAudio` (`tail.wav`)."
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e272e"
+    },
+    {
+      "id": 904,
+      "type": "MarkdownNote",
+      "pos": [
+        2745,
+        -480
+      ],
+      "size": [
+        895,
+        400
+      ],
+      "flags": {},
+      "order": 904,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "📖 [Guide 4] Options A–F (Default OFF) · Licenses & User Notice",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## Pro Expansion Options A–F (Column 4 & Option F · Default OFF · Zero-Error Lazy)\n- **`[Option A]`** Face Lock (`ReActor`, `face_restore_model=none` + `SmartFaceBlend`)\n- **`[Option B]`** RAFT optical-flow deflicker / **`[Option C]`** RIFE 4.26 + LoopSeam\n- **`[Option D]`** AI BGM (`ACE-Step 1.5 Turbo AIO`, MIT) & external WAV/MP3\n- **`[Option E]`** **SeedVR2 2× Pixel VSR** (dedicated output — never breaks main video)\n- **`[Option F]`** **Voice Lock** (`LTXVReferenceAudio` — multi-shot speaker identity lock)\n\n## Required Node Packs · Official VFX IC-LoRAs · Licenses\n- **Required**: `ComfyUI-LTX25-Pro-Studio`, `ComfyUI-KJNodes`, `ComfyUI-VideoHelperSuite`, `rgthree-comfy` *(auto-detected via ComfyUI-Manager)* · Optional: `comfyui_controlnet_aux` (Mode 8, `Depth vits` Apache-2.0), `ReActor` (Option A, InsightFace non-commercial notice)\n- **Official VFX IC-LoRAs**: `Layout-To-Render`, `Day-To-Night`, `SDR-To-HDR`, `Clean-Plate`, and `Alpha-Gen` work via `[1-5]` + Mode 8\n- `VHS_VideoCombine(save_metadata=True)` is locked ON; **zero model weights are bundled**. **Users are solely responsible for reviewing and complying with applicable license terms and local regulations.**"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#1e272e"
+    },
+    {
+      "id": 406,
+      "type": "LTX25StudioKeyframePrep",
+      "pos": [
+        30,
+        70
+      ],
+      "size": [
+        900,
+        256
+      ],
+      "flags": {},
+      "order": 406,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "start_image",
+          "type": "IMAGE",
+          "link": 38,
+          "shape": 7
+        },
+        {
+          "name": "mid_image",
+          "type": "IMAGE",
+          "link": 39,
+          "shape": 7
+        },
+        {
+          "name": "end_image",
+          "type": "IMAGE",
+          "link": 40,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            41
+          ]
+        },
+        {
+          "name": "mid_frame",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            69
+          ]
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": [
+            70
+          ]
+        },
+        {
+          "name": "bypass_i2v",
+          "type": "BOOLEAN",
+          "slot_index": 3,
+          "links": [
+            59,
+            106
+          ]
+        },
+        {
+          "name": "face_ref_image",
+          "type": "IMAGE",
+          "slot_index": 4,
+          "links": [
+            140
+          ]
+        },
+        {
+          "name": "active_mode",
+          "type": "STRING",
+          "slot_index": 5,
+          "links": [
+            166,
+            167,
+            168,
+            169
+          ]
+        }
+      ],
+      "title": "[M-4] 🎭 8-Mode LED Selector & Keyframe Prep",
+      "properties": {
+        "Node name for S&R": "LTX25StudioKeyframePrep",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: I2V (1 Image + Audio)"
+      ]
+    },
+    {
+      "id": 401,
+      "type": "LoadImage",
+      "pos": [
+        30,
+        350
+      ],
+      "size": [
+        900,
+        360
+      ],
+      "flags": {},
+      "order": 401,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[M-1] 📸 Start Image (I2V–A2V·V2V / M7: Character Close-Up)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 402,
+      "type": "LoadImage",
+      "pos": [
+        30,
+        750
+      ],
+      "size": [
+        435,
+        380
+      ],
+      "flags": {},
+      "order": 402,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            20,
+            39
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[M-2] 📸 Mid Keyframe (Multi / M7: Full-Body Outfit · Default OFF)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 403,
+      "type": "LoadImage",
+      "pos": [
+        495,
+        750
+      ],
+      "size": [
+        435,
+        380
+      ],
+      "flags": {},
+      "order": 403,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21,
+            40
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[M-3] 📸 End Image (FLF·Multi / M7: Setting BG · Default OFF)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 404,
+      "type": "LoadAudio",
+      "pos": [
+        30,
+        1170
+      ],
+      "size": [
+        435,
+        180
+      ],
+      "flags": {},
+      "order": 404,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            11,
+            50,
+            160
+          ]
+        }
+      ],
+      "title": "[M-A] 🎙️ A2V Voice / Lipsync Audio (Default OFF)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "ltx25_silence_05s.wav"
+      ]
+    },
+    {
+      "id": 405,
+      "type": "LTXVAudioVAEEncode",
+      "pos": [
+        495,
+        1170
+      ],
+      "size": [
+        435,
+        180
+      ],
+      "flags": {},
+      "order": 405,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 50
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Audio Latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            64
+          ]
+        }
+      ],
+      "title": "[M-A2] A2V Audio VAE Encode (Default OFF)",
+      "properties": {
+        "Node name for S&R": "LTXVAudioVAEEncode"
+      }
+    },
+    {
+      "id": 413,
+      "type": "LTX25StudioIngredientSheet",
+      "pos": [
+        30,
+        1390
+      ],
+      "size": [
+        900,
+        420
+      ],
+      "flags": {},
+      "order": 413,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "target_prompt",
+          "type": "STRING",
+          "link": 17
+        },
+        {
+          "name": "base_sampler",
+          "type": "*",
+          "link": 18
+        },
+        {
+          "name": "char_closeup",
+          "type": "IMAGE",
+          "link": 19,
+          "shape": 7
+        },
+        {
+          "name": "char_fullbody",
+          "type": "IMAGE",
+          "link": 20,
+          "shape": 7
+        },
+        {
+          "name": "setting_image",
+          "type": "IMAGE",
+          "link": 21,
+          "shape": 7
+        },
+        {
+          "name": "mode_override",
+          "type": "STRING",
+          "link": 168,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "sheet_layout",
+          "type": "COMBO",
+          "widget": {
+            "name": "sheet_layout"
+          },
+          "link": null
+        },
+        {
+          "name": "ingredients_lora",
+          "type": "COMBO",
+          "widget": {
+            "name": "ingredients_lora"
+          },
+          "link": null
+        },
+        {
+          "name": "lora_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "lora_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "sheet_description",
+          "type": "STRING",
+          "widget": {
+            "name": "sheet_description"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "s1_model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            75
+          ]
+        },
+        {
+          "name": "s1_prompt",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "s2_prompt",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "ingredient_sheet",
+          "type": "IMAGE",
+          "slot_index": 3,
+          "links": [
+            71
+          ]
+        },
+        {
+          "name": "s1_sampler",
+          "type": "*",
+          "slot_index": 4,
+          "links": [
+            87
+          ]
+        },
+        {
+          "name": "downscale_factor",
+          "type": "INT",
+          "slot_index": 5,
+          "links": [
+            72
+          ]
+        },
+        {
+          "name": "sheet_info",
+          "type": "STRING",
+          "slot_index": 6,
+          "links": []
+        }
+      ],
+      "title": "[M-10] 🧩 Ingredients Sheet Builder (Always ON · Pass-Through 1–6/8)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioIngredientSheet",
+        "models": [
+          {
+            "name": "ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Ingredients/resolve/main/ltx-2.5-22b-ic-lora-ingredients-0.9.safetensors",
+            "directory": "loras/ltx25"
+          }
+        ],
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: I2V (1 Image + Audio)",
+        "Auto Grid (Char + FullBody + Setting)",
+        "None (Disabled)",
+        1.0,
+        "Top Row Left (Character): Close-up portrait of the main character. Top Row Right (Character): Full-body turnaround of the same character wearing their complete outfit. Bottom Row (Setting): Wide shot of the target background environment."
+      ]
+    },
+    {
+      "id": 416,
+      "type": "DWPreprocessor",
+      "pos": [
+        30,
+        1850
+      ],
+      "size": [
+        285,
+        290
+      ],
+      "flags": {},
+      "order": 416,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 43
+        },
+        {
+          "name": "detect_hand",
+          "type": "COMBO",
+          "widget": {
+            "name": "detect_hand"
+          },
+          "link": null
+        },
+        {
+          "name": "detect_body",
+          "type": "COMBO",
+          "widget": {
+            "name": "detect_body"
+          },
+          "link": null
+        },
+        {
+          "name": "detect_face",
+          "type": "COMBO",
+          "widget": {
+            "name": "detect_face"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "name": "bbox_detector",
+          "type": "COMBO",
+          "widget": {
+            "name": "bbox_detector"
+          },
+          "link": null
+        },
+        {
+          "name": "pose_estimator",
+          "type": "COMBO",
+          "widget": {
+            "name": "pose_estimator"
+          },
+          "link": null
+        },
+        {
+          "name": "scale_stick_for_xinsr_cn",
+          "type": "COMBO",
+          "widget": {
+            "name": "scale_stick_for_xinsr_cn"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            47
+          ]
+        },
+        {
+          "name": "POSE_KEYPOINT",
+          "type": "POSE_KEYPOINT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[M-VP] Pose Preprocessor (Default OFF)",
+      "properties": {
+        "Node name for S&R": "DWPreprocessor",
+        "cnr_id": "comfyui_controlnet_aux"
+      },
+      "widgets_values": [
+        "enable",
+        "enable",
+        "enable",
+        512,
+        "yolox_l.onnx",
+        "dw-ll_ucoco_384_bs5.torchscript.pt",
+        "disable"
+      ]
+    },
+    {
+      "id": 417,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [
+        337,
+        1850
+      ],
+      "size": [
+        285,
+        290
+      ],
+      "flags": {},
+      "order": 417,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 44
+        },
+        {
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            48
+          ]
+        }
+      ],
+      "title": "[M-VD] Depth Preprocessor (Default OFF)",
+      "properties": {
+        "Node name for S&R": "DepthAnythingV2Preprocessor",
+        "cnr_id": "comfyui_controlnet_aux"
+      },
+      "widgets_values": [
+        "depth_anything_v2_vits.pth",
+        512
+      ]
+    },
+    {
+      "id": 418,
+      "type": "CannyEdgePreprocessor",
+      "pos": [
+        645,
+        1850
+      ],
+      "size": [
+        285,
+        290
+      ],
+      "flags": {},
+      "order": 418,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "name": "low_threshold",
+          "type": "INT",
+          "widget": {
+            "name": "low_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "high_threshold",
+          "type": "INT",
+          "widget": {
+            "name": "high_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            49
+          ]
+        }
+      ],
+      "title": "[M-VC] Canny Preprocessor (Default OFF)",
+      "properties": {
+        "Node name for S&R": "CannyEdgePreprocessor",
+        "cnr_id": "comfyui_controlnet_aux"
+      },
+      "widgets_values": [
+        100,
+        200,
+        512
+      ]
+    },
+    {
+      "id": 414,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        30,
+        2180
+      ],
+      "size": [
+        360,
+        380
+      ],
+      "flags": {},
+      "order": 414,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "video",
+          "type": "COMBO",
+          "widget": {
+            "name": "video"
+          },
+          "link": null
+        },
+        {
+          "name": "force_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "force_rate"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_width",
+          "type": "INT",
+          "widget": {
+            "name": "custom_width"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_height",
+          "type": "INT",
+          "widget": {
+            "name": "custom_height"
+          },
+          "link": null
+        },
+        {
+          "name": "frame_load_cap",
+          "type": "INT",
+          "widget": {
+            "name": "frame_load_cap"
+          },
+          "link": null
+        },
+        {
+          "name": "skip_first_frames",
+          "type": "INT",
+          "widget": {
+            "name": "skip_first_frames"
+          },
+          "link": null
+        },
+        {
+          "name": "select_every_nth",
+          "type": "INT",
+          "widget": {
+            "name": "select_every_nth"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            43,
+            44,
+            45,
+            46
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "title": "[M-V] 🎥 V2V Reference Video (Mode 8 Only · Default OFF)",
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideo",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": {
+        "video": "example.mp4",
+        "force_rate": 24,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 121,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": 415,
+      "type": "LTX25StudioV2VControl",
+      "pos": [
+        495,
+        2180
+      ],
+      "size": [
+        435,
+        340
+      ],
+      "flags": {},
+      "order": 415,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "raw_video",
+          "type": "IMAGE",
+          "link": 46,
+          "shape": 7
+        },
+        {
+          "name": "pose_video",
+          "type": "IMAGE",
+          "link": 47,
+          "shape": 7
+        },
+        {
+          "name": "depth_video",
+          "type": "IMAGE",
+          "link": 48,
+          "shape": 7
+        },
+        {
+          "name": "canny_video",
+          "type": "IMAGE",
+          "link": 49,
+          "shape": 7
+        },
+        {
+          "name": "mode_override",
+          "type": "STRING",
+          "link": 169,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "control_type",
+          "type": "COMBO",
+          "widget": {
+            "name": "control_type"
+          },
+          "link": null
+        },
+        {
+          "name": "v2v_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "v2v_strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "control_frames",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            73
+          ]
+        },
+        {
+          "name": "v2v_strength",
+          "type": "FLOAT",
+          "slot_index": 1,
+          "links": [
+            74
+          ]
+        },
+        {
+          "name": "v2v_info",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "[M-V0] 🕺 V2V Control Router 4-LED (Raw/Pose/Depth/Canny)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioV2VControl",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: I2V (1 Image + Audio)",
+        "1: Raw Motion (Direct)",
+        0.85
+      ]
+    },
+    {
+      "id": 201,
+      "type": "LTX25StudioPresetDeck",
+      "pos": [
+        1050,
+        70
+      ],
+      "size": [
+        1200,
+        300
+      ],
+      "flags": {},
+      "order": 201,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_s1_sampler",
+          "type": "COMBO",
+          "widget": {
+            "name": "custom_s1_sampler"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_s2_sampler",
+          "type": "COMBO",
+          "widget": {
+            "name": "custom_s2_sampler"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_s1_sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_s1_sigmas"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_s2_sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_s2_sigmas"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_video_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "custom_video_cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_audio_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "custom_audio_cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_img_strength_s1",
+          "type": "FLOAT",
+          "widget": {
+            "name": "custom_img_strength_s1"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_img_strength_s2",
+          "type": "FLOAT",
+          "widget": {
+            "name": "custom_img_strength_s2"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_crf",
+          "type": "INT",
+          "widget": {
+            "name": "custom_crf"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "s1_sampler",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "s2_sampler",
+          "type": "*",
+          "slot_index": 1,
+          "links": [
+            115
+          ]
+        },
+        {
+          "name": "s1_sigmas",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            88
+          ]
+        },
+        {
+          "name": "s2_sigmas",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": [
+            109
+          ]
+        },
+        {
+          "name": "video_cfg",
+          "type": "FLOAT",
+          "slot_index": 4,
+          "links": [
+            85,
+            113
+          ]
+        },
+        {
+          "name": "audio_cfg",
+          "type": "FLOAT",
+          "slot_index": 5,
+          "links": [
+            86,
+            114
+          ]
+        },
+        {
+          "name": "img_strength_s1",
+          "type": "FLOAT",
+          "slot_index": 6,
+          "links": [
+            58
+          ]
+        },
+        {
+          "name": "img_strength_s2",
+          "type": "FLOAT",
+          "slot_index": 7,
+          "links": [
+            105
+          ]
+        },
+        {
+          "name": "img_compression",
+          "type": "INT",
+          "slot_index": 8,
+          "links": [
+            42
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 9,
+          "links": []
+        }
+      ],
+      "title": "[STEP 1] ⚡ 5-Sigma/CRF Preset LED (Default: Official 3st · euler_a)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioPresetDeck",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "1: Balanced Fast (S2 3st · CRF 18)",
+        "euler_ancestral",
+        "euler_ancestral",
+        "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0",
+        "0.85, 0.7250, 0.4219, 0.0",
+        1.0,
+        1.0,
+        0.7,
+        1.0,
+        18
+      ]
+    },
+    {
+      "id": 202,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        1050,
+        400
+      ],
+      "size": [
+        1200,
+        240
+      ],
+      "flags": {},
+      "order": 202,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "[STEP 2a] ✨ Scene Prompt (English / Multilingual via Gemma 4)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "A warm sunlit room, keeping the original subject and background consistent. The subject gently tilts their head toward the camera with a warm subtle smile, natural soft hair movement, calm indoor room tone."
+      ]
+    },
+    {
+      "id": 219,
+      "type": "LTX25StudioDialogueDirector",
+      "pos": [
+        1050,
+        680
+      ],
+      "size": [
+        1200,
+        560
+      ],
+      "flags": {},
+      "order": 219,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_prompt",
+          "type": "STRING",
+          "link": 15
+        },
+        {
+          "name": "speaker_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "speaker_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "language",
+          "type": "COMBO",
+          "widget": {
+            "name": "language"
+          },
+          "link": null
+        },
+        {
+          "name": "speaker_a_cue",
+          "type": "COMBO",
+          "widget": {
+            "name": "speaker_a_cue"
+          },
+          "link": null
+        },
+        {
+          "name": "voice_a",
+          "type": "COMBO",
+          "widget": {
+            "name": "voice_a"
+          },
+          "link": null
+        },
+        {
+          "name": "acting_tone",
+          "type": "COMBO",
+          "widget": {
+            "name": "acting_tone"
+          },
+          "link": null
+        },
+        {
+          "name": "dialogue_a",
+          "type": "STRING",
+          "widget": {
+            "name": "dialogue_a"
+          },
+          "link": null
+        },
+        {
+          "name": "speaker_b_cue",
+          "type": "COMBO",
+          "widget": {
+            "name": "speaker_b_cue"
+          },
+          "link": null
+        },
+        {
+          "name": "voice_b",
+          "type": "COMBO",
+          "widget": {
+            "name": "voice_b"
+          },
+          "link": null
+        },
+        {
+          "name": "dialogue_b",
+          "type": "STRING",
+          "widget": {
+            "name": "dialogue_b"
+          },
+          "link": null
+        },
+        {
+          "name": "mic_space",
+          "type": "COMBO",
+          "widget": {
+            "name": "mic_space"
+          },
+          "link": null
+        },
+        {
+          "name": "ambience_cue",
+          "type": "COMBO",
+          "widget": {
+            "name": "ambience_cue"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_audio_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_audio_prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "director_summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[STEP 2b] 🎙️ Dialogue & Voice Director (Raw Native · Off/1P/2P/Pro)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioDialogueDirector",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "0: Off (No Dialogue / Scene Only)",
+        "Auto",
+        "Auto (Main Subject)",
+        "Warm 20s Female",
+        "Natural Warm",
+        "",
+        "Man on the Right",
+        "Calm Deep Male",
+        "",
+        "Close-Mic Studio",
+        "None (Clean Voice)",
+        ""
+      ]
+    },
+    {
+      "id": 207,
+      "type": "LTX25StudioAutoSize",
+      "pos": [
+        1050,
+        1280
+      ],
+      "size": [
+        585,
+        420
+      ],
+      "flags": {},
+      "order": 207,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 36,
+          "shape": 7
+        },
+        {
+          "name": "predicted_frames",
+          "type": "INT",
+          "link": 37,
+          "shape": 7
+        },
+        {
+          "name": "aspect_preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_preset"
+          },
+          "link": null
+        },
+        {
+          "name": "target_megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "duration_sec",
+          "type": "INT",
+          "widget": {
+            "name": "duration_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "fps",
+          "type": "INT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": null
+        },
+        {
+          "name": "use_duration_predictor",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "use_duration_predictor"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "s1_width",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            52
+          ]
+        },
+        {
+          "name": "s1_height",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            53
+          ]
+        },
+        {
+          "name": "s2_width",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "s2_height",
+          "type": "INT",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "slot_index": 4,
+          "links": [
+            54,
+            60
+          ]
+        },
+        {
+          "name": "duration_float",
+          "type": "FLOAT",
+          "slot_index": 5,
+          "links": [
+            161
+          ]
+        },
+        {
+          "name": "frame_rate_float",
+          "type": "FLOAT",
+          "slot_index": 6,
+          "links": [
+            27,
+            30,
+            61
+          ]
+        }
+      ],
+      "title": "[STEP 3] 📐 Ratio & Duration 1-Click LED (AutoSize 64px · 8k+1)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioAutoSize",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "3:4 Portrait (768x1024)",
+        1.0,
+        5,
+        24,
+        false
+      ]
+    },
+    {
+      "id": 209,
+      "type": "LTX25StudioAudioMaster",
+      "pos": [
+        1665,
+        1280
+      ],
+      "size": [
+        585,
+        420
+      ],
+      "flags": {},
+      "order": 209,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ltx_native_audio",
+          "type": "AUDIO",
+          "link": 157,
+          "shape": 7
+        },
+        {
+          "name": "ai_bgm_audio",
+          "type": "AUDIO",
+          "link": 158,
+          "shape": 7
+        },
+        {
+          "name": "external_audio",
+          "type": "AUDIO",
+          "link": 159,
+          "shape": 7
+        },
+        {
+          "name": "a2v_input_audio",
+          "type": "AUDIO",
+          "link": 160,
+          "shape": 7
+        },
+        {
+          "name": "audio_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "target_duration_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_duration_sec"
+          },
+          "link": 161
+        },
+        {
+          "name": "native_gain_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "native_gain_db"
+          },
+          "link": null
+        },
+        {
+          "name": "bgm_gain_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "bgm_gain_db"
+          },
+          "link": null
+        },
+        {
+          "name": "fade_out_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fade_out_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "auto_normalize",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_normalize"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            163,
+            165,
+            188
+          ]
+        },
+        {
+          "name": "audio_info",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[STEP 4b] 🔊 Audio Master 5-LED (48kHz Native / BGM / Mix / A2V)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioAudioMaster",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "1: LTX-2.5 Native Stereo (48kHz)",
+        5.04,
+        0.0,
+        -10.0,
+        0.25,
+        false
+      ]
+    },
+    {
+      "id": 208,
+      "type": "LTX25StudioStageRouter",
+      "pos": [
+        1050,
+        1740
+      ],
+      "size": [
+        585,
+        220
+      ],
+      "flags": {},
+      "order": 208,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "stage1_video",
+          "type": "LATENT",
+          "link": 128,
+          "shape": 7
+        },
+        {
+          "name": "stage1_audio",
+          "type": "LATENT",
+          "link": 129,
+          "shape": 7
+        },
+        {
+          "name": "stage2_video",
+          "type": "LATENT",
+          "link": 130,
+          "shape": 7
+        },
+        {
+          "name": "stage2_audio",
+          "type": "LATENT",
+          "link": 131,
+          "shape": 7
+        },
+        {
+          "name": "stage2_temporal_video",
+          "type": "LATENT",
+          "link": 132,
+          "shape": 7
+        },
+        {
+          "name": "stage_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "stage_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            133
+          ]
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": [
+            136
+          ]
+        },
+        {
+          "name": "target_fps",
+          "type": "INT",
+          "slot_index": 2,
+          "links": []
+        },
+        {
+          "name": "active_stage",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "title": "[STEP 4a] 👑 Quality / FPS 3-LED (1× / 2× Spatial / 2× Spat+Temp 48fps)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioStageRouter",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: Stage 2 Crisp (2x Spatial)"
+      ]
+    },
+    {
+      "id": 210,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        1665,
+        1740
+      ],
+      "size": [
+        585,
+        330
+      ],
+      "flags": {},
+      "order": 210,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "[STEP 5] 🎛️ Option A–F Switches (Face · RAFT · RIFE · BGM · SeedVR2 · VoiceLock)",
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "Option [A-F]",
+        "showNav": true,
+        "sort": "alphanumeric",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default",
+        "cnr_id": "rgthree-comfy",
+        "Node name for S&R": "Fast Groups Bypasser (rgthree)"
+      }
+    },
+    {
+      "id": 420,
+      "type": "LTX25StudioContinueLoader",
+      "pos": [
+        1050,
+        2100
+      ],
+      "size": [
+        1200,
+        180
+      ],
+      "flags": {},
+      "order": 420,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "fallback_image",
+          "type": "IMAGE",
+          "link": 10,
+          "shape": 7
+        },
+        {
+          "name": "fallback_audio",
+          "type": "AUDIO",
+          "link": 11,
+          "shape": 7
+        },
+        {
+          "name": "enable_continue",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enable_continue"
+          },
+          "link": null
+        },
+        {
+          "name": "shot_name",
+          "type": "STRING",
+          "widget": {
+            "name": "shot_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "start_image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            19,
+            36,
+            38
+          ]
+        },
+        {
+          "name": "ref_voice_audio",
+          "type": "AUDIO",
+          "slot_index": 1,
+          "links": [
+            78
+          ]
+        },
+        {
+          "name": "continue_status",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "[STEP 5c] 🔗 Multi-Shot Continue (AV-Extend · Previous last.png + tail.wav)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioContinueLoader",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        false,
+        "ltx25_shot_01"
+      ]
+    },
+    {
+      "id": 421,
+      "type": "LTX25StudioShotDirector",
+      "pos": [
+        1050,
+        2310
+      ],
+      "size": [
+        1200,
+        455
+      ],
+      "flags": {},
+      "order": 421,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_prompt",
+          "type": "STRING",
+          "link": 14
+        },
+        {
+          "name": "shot_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "shot_size"
+          },
+          "link": null
+        },
+        {
+          "name": "camera_move",
+          "type": "COMBO",
+          "widget": {
+            "name": "camera_move"
+          },
+          "link": null
+        },
+        {
+          "name": "camera_angle",
+          "type": "COMBO",
+          "widget": {
+            "name": "camera_angle"
+          },
+          "link": null
+        },
+        {
+          "name": "lens",
+          "type": "COMBO",
+          "widget": {
+            "name": "lens"
+          },
+          "link": null
+        },
+        {
+          "name": "light_time",
+          "type": "COMBO",
+          "widget": {
+            "name": "light_time"
+          },
+          "link": null
+        },
+        {
+          "name": "light_direction",
+          "type": "COMBO",
+          "widget": {
+            "name": "light_direction"
+          },
+          "link": null
+        },
+        {
+          "name": "light_mood",
+          "type": "COMBO",
+          "widget": {
+            "name": "light_mood"
+          },
+          "link": null
+        },
+        {
+          "name": "framing_guard",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "framing_guard"
+          },
+          "link": null
+        },
+        {
+          "name": "custom_cinematography",
+          "type": "STRING",
+          "widget": {
+            "name": "custom_cinematography"
+          },
+          "link": null
+        },
+        {
+          "name": "stage_3d_json",
+          "type": "STRING",
+          "widget": {
+            "name": "stage_3d_json"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "shot_summary",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "camera_path_json",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "[STEP 2c] 🎥 3D Stage & Light Director (Camera A→B · Light Sphere)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioShotDirector",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        "Auto (No Hint)",
+        true,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 801,
+      "type": "LTX25StudioShotHandoff",
+      "pos": [
+        2370,
+        70
+      ],
+      "size": [
+        605,
+        240
+      ],
+      "flags": {},
+      "order": 801,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 162
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 163,
+          "shape": 7
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null
+        },
+        {
+          "name": "shot_name",
+          "type": "STRING",
+          "widget": {
+            "name": "shot_name"
+          },
+          "link": null
+        },
+        {
+          "name": "tail_audio_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "tail_audio_sec"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            164,
+            170
+          ]
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "handoff_json",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "[OUT-1] Shot Handoff (+48kHz WAV Tail)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioShotHandoff",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        false,
+        "ltx25_shot_01",
+        1.5
+      ]
+    },
+    {
+      "id": 110,
+      "type": "LTX25StudioAccelRouter",
+      "pos": [
+        3005,
+        70
+      ],
+      "size": [
+        605,
+        240
+      ],
+      "flags": {},
+      "order": 110,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "balanced_model",
+          "type": "MODEL",
+          "link": 6,
+          "shape": 7
+        },
+        {
+          "name": "clean_model",
+          "type": "MODEL",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "name": "nag_model",
+          "type": "MODEL",
+          "link": 8,
+          "shape": 7
+        },
+        {
+          "name": "base_model",
+          "type": "MODEL",
+          "link": 9,
+          "shape": 7
+        },
+        {
+          "name": "accel_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "accel_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            16,
+            110
+          ]
+        },
+        {
+          "name": "active_accel",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[STEP 5b] ⚖️ Accel / Speech Router 4-LED (Balanced / Clean / NAG / Native)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioAccelRouter",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: Pure Clean (ChunkFFN · Max Speech)"
+      ]
+    },
+    {
+      "id": 323,
+      "type": "LTX25StudioTemporalDeflicker",
+      "pos": [
+        2370,
+        350
+      ],
+      "size": [
+        1240,
+        270
+      ],
+      "flags": {},
+      "order": 323,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 138
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null
+        },
+        {
+          "name": "luma_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "luma_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "window_sigma",
+          "type": "FLOAT",
+          "widget": {
+            "name": "window_sigma"
+          },
+          "link": null
+        },
+        {
+          "name": "pulse_suppression",
+          "type": "FLOAT",
+          "widget": {
+            "name": "pulse_suppression"
+          },
+          "link": null
+        },
+        {
+          "name": "motion_threshold",
+          "type": "FLOAT",
+          "widget": {
+            "name": "motion_threshold"
+          },
+          "link": null
+        },
+        {
+          "name": "grid_size",
+          "type": "INT",
+          "widget": {
+            "name": "grid_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            139,
+            142
+          ]
+        },
+        {
+          "name": "deflicker_report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[DEC-4] ✨ 3-Layer Anti-Flicker (Default ON)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioTemporalDeflicker",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        true,
+        0.85,
+        3.0,
+        0.35,
+        0.04,
+        4
+      ]
+    },
+    {
+      "id": 802,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        2370,
+        660
+      ],
+      "size": [
+        920,
+        360
+      ],
+      "flags": {},
+      "order": 802,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 164
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 165,
+          "shape": 7
+        },
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "name": "loop_count",
+          "type": "INT",
+          "widget": {
+            "name": "loop_count"
+          },
+          "link": null
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "name": "pingpong",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pingpong"
+          },
+          "link": null
+        },
+        {
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        },
+        {
+          "name": "pix_fmt",
+          "type": "COMBO",
+          "widget": {
+            "name": "pix_fmt"
+          },
+          "link": null
+        },
+        {
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_metadata"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_to_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "trim_to_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "[OUT-2] 🎬 Final Master Video (24/48fps · Metadata ON)",
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "LTX25_Master",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 19,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": 407,
+      "type": "LTXVPreprocess",
+      "pos": [
+        30,
+        3220
+      ],
+      "size": [
+        435,
+        130
+      ],
+      "flags": {},
+      "order": 407,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 41
+        },
+        {
+          "name": "img_compression",
+          "type": "INT",
+          "widget": {
+            "name": "img_compression"
+          },
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            56,
+            103
+          ]
+        }
+      ],
+      "title": "[M-5] LTXV Preprocess (CRF Linked to PresetDeck)",
+      "properties": {
+        "Node name for S&R": "LTXVPreprocess"
+      },
+      "widgets_values": [
+        18
+      ]
+    },
+    {
+      "id": 408,
+      "type": "LTX25StudioAudioLatentRouter",
+      "pos": [
+        495,
+        3220
+      ],
+      "size": [
+        435,
+        150
+      ],
+      "flags": {},
+      "order": 408,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "empty_audio_latent",
+          "type": "LATENT",
+          "link": 63,
+          "shape": 7
+        },
+        {
+          "name": "a2v_audio_latent",
+          "type": "LATENT",
+          "link": 64,
+          "shape": 7
+        },
+        {
+          "name": "mode_override",
+          "type": "STRING",
+          "link": 166,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "a2v_lock_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "a2v_lock_strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            81
+          ]
+        },
+        {
+          "name": "audio_latent_info",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[M-6] Audio Latent Router (Generated ↔ A2V)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioAudioLatentRouter",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: I2V (1 Image + Audio)",
+        1.0
+      ]
+    },
+    {
+      "id": 409,
+      "type": "LTX25StudioGuideBuilder",
+      "pos": [
+        30,
+        3410
+      ],
+      "size": [
+        900,
+        350
+      ],
+      "flags": {},
+      "order": 409,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 65
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 66
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 67
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 68
+        },
+        {
+          "name": "mid_frame",
+          "type": "IMAGE",
+          "link": 69,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": 70,
+          "shape": 7
+        },
+        {
+          "name": "ingredient_sheet",
+          "type": "IMAGE",
+          "link": 71,
+          "shape": 7
+        },
+        {
+          "name": "iclora_downscale_factor",
+          "type": "INT",
+          "link": 72,
+          "shape": 7
+        },
+        {
+          "name": "v2v_control_frames",
+          "type": "IMAGE",
+          "link": 73,
+          "shape": 7
+        },
+        {
+          "name": "v2v_strength",
+          "type": "FLOAT",
+          "link": 74,
+          "shape": 7
+        },
+        {
+          "name": "mode_override",
+          "type": "STRING",
+          "link": 167,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "guide_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "guide_strength"
+          },
+          "link": null
+        },
+        {
+          "name": "mid_frame_ratio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "mid_frame_ratio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            76
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 2,
+          "links": [
+            80
+          ]
+        },
+        {
+          "name": "guide_info",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": []
+        }
+      ],
+      "title": "[M-7] Multi / FLF / Loop / Ingredients / V2V Guide Builder",
+      "properties": {
+        "Node name for S&R": "LTX25StudioGuideBuilder",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "2: I2V (1 Image + Audio)",
+        0.85,
+        0.5
+      ]
+    },
+    {
+      "id": 410,
+      "type": "EmptyLTXVLatentVideo",
+      "pos": [
+        30,
+        3800
+      ],
+      "size": [
+        435,
+        170
+      ],
+      "flags": {},
+      "order": 410,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 52
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 53
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 54
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            57
+          ]
+        }
+      ],
+      "title": "[M-8] Stage 1 Empty Video Latent (32px / 8k+1)",
+      "properties": {
+        "Node name for S&R": "EmptyLTXVLatentVideo"
+      },
+      "widgets_values": [
+        384,
+        512,
+        121,
+        1
+      ]
+    },
+    {
+      "id": 411,
+      "type": "LTXVImgToVideoInplace",
+      "pos": [
+        495,
+        3800
+      ],
+      "size": [
+        435,
+        170
+      ],
+      "flags": {},
+      "order": 411,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 55
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 56
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 57
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": 58
+        },
+        {
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            68
+          ]
+        }
+      ],
+      "title": "[M-9] Stage 1 I2V Inplace (strength=0.7)",
+      "properties": {
+        "Node name for S&R": "LTXVImgToVideoInplace"
+      },
+      "widgets_values": [
+        0.7,
+        false
+      ]
+    },
+    {
+      "id": 412,
+      "type": "LTXVEmptyLatentAudio",
+      "pos": [
+        30,
+        4010
+      ],
+      "size": [
+        900,
+        150
+      ],
+      "flags": {},
+      "order": 412,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "frames_number",
+          "type": "INT",
+          "widget": {
+            "name": "frames_number"
+          },
+          "link": 60
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": 61
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 62
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            63
+          ]
+        }
+      ],
+      "title": "[M-12] Empty LTXV Audio Latent (48kHz)",
+      "properties": {
+        "Node name for S&R": "LTXVEmptyLatentAudio"
+      },
+      "widgets_values": [
+        121,
+        24.0,
+        1
+      ]
+    },
+    {
+      "id": 101,
+      "type": "UNETLoader",
+      "pos": [
+        30,
+        4410
+      ],
+      "size": [
+        435,
+        120
+      ],
+      "flags": {},
+      "order": 101,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "[1-1] LTX-2.5 22B Distilled (int8-convrot)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 102,
+      "type": "CLIPLoader",
+      "pos": [
+        495,
+        4410
+      ],
+      "size": [
+        435,
+        140
+      ],
+      "flags": {},
+      "order": 102,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "[1-2] Gemma4 12B Projection (int8-convrot)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "ltxv",
+        "default"
+      ]
+    },
+    {
+      "id": 103,
+      "type": "VAELoader",
+      "pos": [
+        30,
+        4590
+      ],
+      "size": [
+        435,
+        100
+      ],
+      "flags": {},
+      "order": 103,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            55,
+            67,
+            101,
+            102,
+            127,
+            135
+          ]
+        }
+      ],
+      "title": "[1-3] Video VAE (DiffVAE bf16)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "ltx-2.5-video-vae-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-video-vae-bf16.safetensors"
+      ]
+    },
+    {
+      "id": 104,
+      "type": "VAELoader",
+      "pos": [
+        495,
+        4590
+      ],
+      "size": [
+        435,
+        100
+      ],
+      "flags": {},
+      "order": 104,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            51,
+            62,
+            79,
+            137
+          ]
+        }
+      ],
+      "title": "[1-4] Audio VAE (48kHz bf16)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "ltx-2.5-audio-vae-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-audio-vae-bf16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-audio-vae-bf16.safetensors"
+      ]
+    },
+    {
+      "id": 105,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        30,
+        4730
+      ],
+      "size": [
+        900,
+        190
+      ],
+      "flags": {},
+      "order": 105,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            3,
+            9,
+            33
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            12,
+            13,
+            24
+          ]
+        }
+      ],
+      "title": "[1-5] LoRA / VFX IC-LoRA 4-Slot Loader (Optional)",
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "Node name for S&R": "Power Lora Loader (rgthree)"
+      },
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {},
+        ""
+      ]
+    },
+    {
+      "id": 106,
+      "type": "ModelPatchLoader",
+      "pos": [
+        30,
+        4960
+      ],
+      "size": [
+        435,
+        110
+      ],
+      "flags": {},
+      "order": 106,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "name",
+          "type": "COMBO",
+          "widget": {
+            "name": "name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL_PATCH",
+          "type": "MODEL_PATCH",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "title": "[1-6] Duration Head Loader (Optional)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ModelPatchLoader",
+        "models": [
+          {
+            "name": "ltx-2.5-duration-head-bf16.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/model_patches/ltx-2.5-duration-head-bf16.safetensors",
+            "directory": "model_patches"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-duration-head-bf16.safetensors"
+      ]
+    },
+    {
+      "id": 107,
+      "type": "LTXVChunkFeedForward",
+      "pos": [
+        30,
+        5140
+      ],
+      "size": [
+        435,
+        120
+      ],
+      "flags": {},
+      "order": 107,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "chunks",
+          "type": "INT",
+          "widget": {
+            "name": "chunks"
+          },
+          "link": null
+        },
+        {
+          "name": "dim_threshold",
+          "type": "INT",
+          "widget": {
+            "name": "dim_threshold"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            4,
+            5,
+            7
+          ]
+        }
+      ],
+      "title": "[1-7] Chunk FFN (Pure Clean · Memory Saver)",
+      "properties": {
+        "Node name for S&R": "LTXVChunkFeedForward"
+      },
+      "widgets_values": [
+        2,
+        4096
+      ]
+    },
+    {
+      "id": 108,
+      "type": "BlockSparseAttention",
+      "pos": [
+        30,
+        5300
+      ],
+      "size": [
+        435,
+        320
+      ],
+      "flags": {},
+      "order": 108,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "[1-7b] ⚡ sol-attn (Stage 2 Sparse Boost · Audio Dense Guard)",
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention"
+      },
+      "widgets_values": [
+        "sol-attn",
+        1.3,
+        0.0,
+        1.0,
+        "0, 1",
+        4096,
+        256,
+        "exact_kv_and_rows",
+        false
+      ]
+    },
+    {
+      "id": 109,
+      "type": "LTX2_NAG",
+      "pos": [
+        495,
+        5300
+      ],
+      "size": [
+        435,
+        280
+      ],
+      "flags": {},
+      "order": 109,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "nag_cond_video",
+          "type": "CONDITIONING",
+          "link": 31,
+          "shape": 7
+        },
+        {
+          "name": "nag_cond_audio",
+          "type": "CONDITIONING",
+          "link": 32,
+          "shape": 7
+        },
+        {
+          "name": "nag_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "nag_scale"
+          },
+          "link": null
+        },
+        {
+          "name": "nag_alpha",
+          "type": "FLOAT",
+          "widget": {
+            "name": "nag_alpha"
+          },
+          "link": null
+        },
+        {
+          "name": "nag_tau",
+          "type": "FLOAT",
+          "widget": {
+            "name": "nag_tau"
+          },
+          "link": null
+        },
+        {
+          "name": "inplace",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "inplace"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "[1-8] LTX2 NAG (Distilled Negative Control · Optional)",
+      "properties": {
+        "Node name for S&R": "LTX2_NAG",
+        "cnr_id": "comfyui-kjnodes"
+      },
+      "widgets_values": [
+        11.0,
+        0.25,
+        2.5,
+        true
+      ]
+    },
+    {
+      "id": 203,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1050,
+        2920
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 203,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            25,
+            34
+          ]
+        }
+      ],
+      "title": "[2-3a] Positive Encode",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 204,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1460,
+        2920
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 204,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 24
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            26,
+            29,
+            31,
+            32
+          ]
+        }
+      ],
+      "title": "[2-3b] Negative Encode",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "blurry, distorted face, extra fingers, flickering, exposure shift, low quality, static frozen frame"
+      ]
+    },
+    {
+      "id": 205,
+      "type": "LTXVConditioning",
+      "pos": [
+        1870,
+        2920
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 205,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            65
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            66
+          ]
+        }
+      ],
+      "title": "[2-3c] LTXV Conditioning (FPS)",
+      "properties": {
+        "Node name for S&R": "LTXVConditioning"
+      },
+      "widgets_values": [
+        24.0
+      ]
+    },
+    {
+      "id": 220,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1050,
+        3080
+      ],
+      "size": [
+        585,
+        120
+      ],
+      "flags": {},
+      "order": 220,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 13
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "title": "[2-3e] Stage 2 Clean Positive (No Sheet Trigger)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 221,
+      "type": "LTXVConditioning",
+      "pos": [
+        1665,
+        3080
+      ],
+      "size": [
+        585,
+        120
+      ],
+      "flags": {},
+      "order": 221,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            111,
+            122
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            112,
+            123
+          ]
+        }
+      ],
+      "title": "[2-3f] Stage 2 Conditioning (FPS)",
+      "properties": {
+        "Node name for S&R": "LTXVConditioning"
+      },
+      "widgets_values": [
+        24.0
+      ]
+    },
+    {
+      "id": 206,
+      "type": "LTXVDurationPredictor",
+      "pos": [
+        1050,
+        3240
+      ],
+      "size": [
+        585,
+        200
+      ],
+      "flags": {},
+      "order": 206,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 33
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 34
+        },
+        {
+          "name": "duration_head",
+          "type": "MODEL_PATCH",
+          "link": 35
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "name": "min_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_seconds"
+          },
+          "link": null
+        },
+        {
+          "name": "max_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_seconds"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "num_frames",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        },
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[2-3d] Auto Duration Head (Default OFF)",
+      "properties": {
+        "Node name for S&R": "LTXVDurationPredictor"
+      },
+      "widgets_values": [
+        24.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "id": 211,
+      "type": "LTXVConcatAVLatent",
+      "pos": [
+        1665,
+        3240
+      ],
+      "size": [
+        585,
+        120
+      ],
+      "flags": {},
+      "order": 211,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "link": 80
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "link": 81
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            93
+          ]
+        }
+      ],
+      "title": "[2-8] Stage 1 Concat AV Latent",
+      "properties": {
+        "Node name for S&R": "LTXVConcatAVLatent"
+      }
+    },
+    {
+      "id": 212,
+      "type": "RandomNoise",
+      "pos": [
+        1050,
+        3480
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 212,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            89
+          ]
+        }
+      ],
+      "title": "[2-9] Stage 1 Noise",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        20261221,
+        "randomize"
+      ]
+    },
+    {
+      "id": 213,
+      "type": "LTXVDualCFGGuider",
+      "pos": [
+        1460,
+        3480
+      ],
+      "size": [
+        380,
+        150
+      ],
+      "flags": {},
+      "order": 213,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 82
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 83
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 84
+        },
+        {
+          "name": "video_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "video_cfg"
+          },
+          "link": 85
+        },
+        {
+          "name": "audio_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "audio_cfg"
+          },
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            90
+          ]
+        }
+      ],
+      "title": "[2-10] Dual CFG Guider (Video / Audio)",
+      "properties": {
+        "Node name for S&R": "LTXVDualCFGGuider"
+      },
+      "widgets_values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 214,
+      "type": "KSamplerSelect",
+      "pos": [
+        1870,
+        3480
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 214,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            91
+          ]
+        }
+      ],
+      "title": "[2-11] Stage 1 Sampler (Preset/Mode Auto)",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler_ancestral"
+      ]
+    },
+    {
+      "id": 215,
+      "type": "ManualSigmas",
+      "pos": [
+        1050,
+        3670
+      ],
+      "size": [
+        585,
+        120
+      ],
+      "flags": {},
+      "order": 215,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            92
+          ]
+        }
+      ],
+      "title": "[2-12] Stage 1 Sigmas (8-Step)",
+      "properties": {
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+      ]
+    },
+    {
+      "id": 216,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1665,
+        3670
+      ],
+      "size": [
+        585,
+        440
+      ],
+      "flags": {},
+      "order": 216,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 89
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 90
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 91
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 92
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 93
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            94
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[2-13] Stage 1 Sampler (8-Step)",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 217,
+      "type": "LTXVSeparateAVLatent",
+      "pos": [
+        1050,
+        4160
+      ],
+      "size": [
+        585,
+        120
+      ],
+      "flags": {},
+      "order": 217,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "av_latent",
+          "type": "LATENT",
+          "link": 94
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            97
+          ]
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": [
+            108,
+            129
+          ]
+        }
+      ],
+      "title": "[2-14] Stage 1 Separate AV",
+      "properties": {
+        "Node name for S&R": "LTXVSeparateAVLatent"
+      }
+    },
+    {
+      "id": 218,
+      "type": "LTXVCropGuides",
+      "pos": [
+        1665,
+        4160
+      ],
+      "size": [
+        585,
+        140
+      ],
+      "flags": {},
+      "order": 218,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 95
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 96
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 97
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 2,
+          "links": [
+            98,
+            128
+          ]
+        }
+      ],
+      "title": "[2-15] Stage 1 Crop Guides",
+      "properties": {
+        "Node name for S&R": "LTXVCropGuides"
+      }
+    },
+    {
+      "id": 301,
+      "type": "LTX25StudioVRAMCleanup",
+      "pos": [
+        2370,
+        2920
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 301,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "data",
+          "type": "*",
+          "link": 98,
+          "shape": 7
+        },
+        {
+          "name": "unload_all_models",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "unload_all_models"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "data",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            99
+          ]
+        }
+      ],
+      "title": "[S2-1] Stage 2 Memory Cleanup",
+      "properties": {
+        "Node name for S&R": "LTX25StudioVRAMCleanup",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 302,
+      "type": "LatentUpscaleModelLoader",
+      "pos": [
+        2780,
+        2920
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 302,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT_UPSCALE_MODEL",
+          "type": "LATENT_UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            100
+          ]
+        }
+      ],
+      "title": "[S2-2] Spatial 2× Upscale Loader",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LatentUpscaleModelLoader",
+        "models": [
+          {
+            "name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+            "directory": "latent_upscale_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+      ]
+    },
+    {
+      "id": 303,
+      "type": "LTXVLatentUpsampler",
+      "pos": [
+        3190,
+        2920
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 303,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 99
+        },
+        {
+          "name": "upscale_model",
+          "type": "LATENT_UPSCALE_MODEL",
+          "link": 100
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 101
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            104
+          ]
+        }
+      ],
+      "title": "[S2-3] Latent Spatial Upsample 2×",
+      "properties": {
+        "Node name for S&R": "LTXVLatentUpsampler"
+      }
+    },
+    {
+      "id": 304,
+      "type": "LTXVImgToVideoInplace",
+      "pos": [
+        2370,
+        3080
+      ],
+      "size": [
+        380,
+        150
+      ],
+      "flags": {},
+      "order": 304,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 102
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 103
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 104
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": 105
+        },
+        {
+          "name": "bypass",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "bypass"
+          },
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            107
+          ]
+        }
+      ],
+      "title": "[S2-4] Stage 2 I2V Inplace (strength=1.0)",
+      "properties": {
+        "Node name for S&R": "LTXVImgToVideoInplace"
+      },
+      "widgets_values": [
+        1.0,
+        false
+      ]
+    },
+    {
+      "id": 305,
+      "type": "LTXVConcatAVLatent",
+      "pos": [
+        2780,
+        3080
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 305,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "link": 107
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            120
+          ]
+        }
+      ],
+      "title": "[S2-5] Stage 2 Concat AV",
+      "properties": {
+        "Node name for S&R": "LTXVConcatAVLatent"
+      }
+    },
+    {
+      "id": 306,
+      "type": "ManualSigmas",
+      "pos": [
+        3190,
+        3080
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 306,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sigmas",
+          "type": "STRING",
+          "widget": {
+            "name": "sigmas"
+          },
+          "link": 109
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            119
+          ]
+        }
+      ],
+      "title": "[S2-6] Stage 2 Sigmas (5-Preset Linked)",
+      "properties": {
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "0.85, 0.7250, 0.4219, 0.0"
+      ]
+    },
+    {
+      "id": 307,
+      "type": "RandomNoise",
+      "pos": [
+        2370,
+        3270
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 307,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            116
+          ]
+        }
+      ],
+      "title": "[S2-7] Stage 2 Noise",
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        20261221,
+        "randomize"
+      ]
+    },
+    {
+      "id": 308,
+      "type": "LTXVDualCFGGuider",
+      "pos": [
+        2780,
+        3270
+      ],
+      "size": [
+        380,
+        150
+      ],
+      "flags": {},
+      "order": 308,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 110
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 111
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 112
+        },
+        {
+          "name": "video_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "video_cfg"
+          },
+          "link": 113
+        },
+        {
+          "name": "audio_cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "audio_cfg"
+          },
+          "link": 114
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            117
+          ]
+        }
+      ],
+      "title": "[S2-8] Stage 2 Dual CFG Guider",
+      "properties": {
+        "Node name for S&R": "LTXVDualCFGGuider"
+      },
+      "widgets_values": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": 309,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        3190,
+        3270
+      ],
+      "size": [
+        380,
+        440
+      ],
+      "flags": {},
+      "order": 309,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 116
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 117
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 118
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 119
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 120
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            121
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[S2-9] Stage 2 Refine Sampler",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      }
+    },
+    {
+      "id": 313,
+      "type": "KSamplerSelect",
+      "pos": [
+        2370,
+        3760
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 313,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": 115
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            118
+          ]
+        }
+      ],
+      "title": "[S2-8b] Stage 2 Sampler (Preset Linked)",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler_ancestral"
+      ]
+    },
+    {
+      "id": 311,
+      "type": "LatentUpscaleModelLoader",
+      "pos": [
+        2780,
+        3760
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 311,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT_UPSCALE_MODEL",
+          "type": "LATENT_UPSCALE_MODEL",
+          "slot_index": 0,
+          "links": [
+            126
+          ]
+        }
+      ],
+      "title": "[S2-11] Temporal 2× Upscale Loader (48fps)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LatentUpscaleModelLoader",
+        "models": [
+          {
+            "name": "ltx-2.5-latent-temporal-upscaler-x2-bf16-1.0.safetensors",
+            "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-temporal-upscaler-x2-bf16-1.0.safetensors",
+            "directory": "latent_upscale_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ltx-2.5-latent-temporal-upscaler-x2-bf16-1.0.safetensors"
+      ]
+    },
+    {
+      "id": 312,
+      "type": "LTXVLatentUpsampler",
+      "pos": [
+        3190,
+        3760
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 312,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 125
+        },
+        {
+          "name": "upscale_model",
+          "type": "LATENT_UPSCALE_MODEL",
+          "link": 126
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 127
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            132
+          ]
+        }
+      ],
+      "title": "[S2-12] Latent Temporal Upsample 2× (48fps)",
+      "properties": {
+        "Node name for S&R": "LTXVLatentUpsampler"
+      }
+    },
+    {
+      "id": 310,
+      "type": "LTXVSeparateAVLatent",
+      "pos": [
+        2370,
+        3930
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 310,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "av_latent",
+          "type": "LATENT",
+          "link": 121
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            124
+          ]
+        },
+        {
+          "name": "audio_latent",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": [
+            131
+          ]
+        }
+      ],
+      "title": "[S2-10] Stage 2 Separate AV",
+      "properties": {
+        "Node name for S&R": "LTXVSeparateAVLatent"
+      }
+    },
+    {
+      "id": 314,
+      "type": "LTXVCropGuides",
+      "pos": [
+        2780,
+        3930
+      ],
+      "size": [
+        380,
+        130
+      ],
+      "flags": {},
+      "order": 314,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 122
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 123
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 2,
+          "links": [
+            125,
+            130
+          ]
+        }
+      ],
+      "title": "[S2-10b] Stage 2 Crop Guides",
+      "properties": {
+        "Node name for S&R": "LTXVCropGuides"
+      }
+    },
+    {
+      "id": 320,
+      "type": "LTX25StudioVRAMCleanup",
+      "pos": [
+        3190,
+        3930
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 320,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "data",
+          "type": "*",
+          "link": 133,
+          "shape": 7
+        },
+        {
+          "name": "unload_all_models",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "unload_all_models"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "data",
+          "type": "*",
+          "slot_index": 0,
+          "links": [
+            134
+          ]
+        }
+      ],
+      "title": "[DEC-1] Unload All Before Decode",
+      "properties": {
+        "Node name for S&R": "LTX25StudioVRAMCleanup",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        true
+      ]
+    },
+    {
+      "id": 321,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        2370,
+        4100
+      ],
+      "size": [
+        585,
+        230
+      ],
+      "flags": {},
+      "order": 321,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 134
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 135
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            138
+          ]
+        }
+      ],
+      "title": "[DEC-2] Tiled Video Decode (t=128)",
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        128,
+        16
+      ]
+    },
+    {
+      "id": 322,
+      "type": "LTXVAudioVAEDecode",
+      "pos": [
+        2985,
+        4100
+      ],
+      "size": [
+        585,
+        140
+      ],
+      "flags": {},
+      "order": 322,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 136
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 137
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Audio",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            157
+          ]
+        }
+      ],
+      "title": "[DEC-3] Audio VAE Decode (48kHz)",
+      "properties": {
+        "Node name for S&R": "LTXVAudioVAEDecode"
+      }
+    },
+    {
+      "id": 111,
+      "type": "LTX25StudioVoiceLock",
+      "pos": [
+        1050,
+        4540
+      ],
+      "size": [
+        1200,
+        186
+      ],
+      "flags": {},
+      "order": 111,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 75
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 76
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 77
+        },
+        {
+          "name": "reference_audio",
+          "type": "AUDIO",
+          "link": 78,
+          "shape": 7
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 79
+        },
+        {
+          "name": "identity_guidance_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "identity_guidance_scale"
+          },
+          "link": null
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "start_percent"
+          },
+          "link": null
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "widget": {
+            "name": "end_percent"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            82
+          ]
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            83,
+            95
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 2,
+          "links": [
+            84,
+            96
+          ]
+        }
+      ],
+      "title": "[F-1] 🎤 Voice Lock (LTXVReferenceAudio · Multi-Shot Speaker Lock)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioVoiceLock",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        3.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": 601,
+      "type": "ReActorFaceSwap",
+      "pos": [
+        3730,
+        80
+      ],
+      "size": [
+        605,
+        410
+      ],
+      "flags": {},
+      "order": 601,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "input_image",
+          "type": "IMAGE",
+          "link": 139
+        },
+        {
+          "name": "source_image",
+          "type": "IMAGE",
+          "link": 140,
+          "shape": 7
+        },
+        {
+          "name": "face_model",
+          "type": "FACE_MODEL",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "face_boost",
+          "type": "FACE_BOOST",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null
+        },
+        {
+          "name": "swap_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "swap_model"
+          },
+          "link": null
+        },
+        {
+          "name": "facedetection",
+          "type": "COMBO",
+          "widget": {
+            "name": "facedetection"
+          },
+          "link": null
+        },
+        {
+          "name": "face_restore_model",
+          "type": "COMBO",
+          "widget": {
+            "name": "face_restore_model"
+          },
+          "link": null
+        },
+        {
+          "name": "face_restore_visibility",
+          "type": "FLOAT",
+          "widget": {
+            "name": "face_restore_visibility"
+          },
+          "link": null
+        },
+        {
+          "name": "codeformer_weight",
+          "type": "FLOAT",
+          "widget": {
+            "name": "codeformer_weight"
+          },
+          "link": null
+        },
+        {
+          "name": "detect_gender_input",
+          "type": "COMBO",
+          "widget": {
+            "name": "detect_gender_input"
+          },
+          "link": null
+        },
+        {
+          "name": "detect_gender_source",
+          "type": "COMBO",
+          "widget": {
+            "name": "detect_gender_source"
+          },
+          "link": null
+        },
+        {
+          "name": "input_faces_index",
+          "type": "STRING",
+          "widget": {
+            "name": "input_faces_index"
+          },
+          "link": null
+        },
+        {
+          "name": "source_faces_index",
+          "type": "STRING",
+          "widget": {
+            "name": "source_faces_index"
+          },
+          "link": null
+        },
+        {
+          "name": "console_log_level",
+          "type": "COMBO",
+          "widget": {
+            "name": "console_log_level"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            141
+          ]
+        },
+        {
+          "name": "FACE_MODEL",
+          "type": "FACE_MODEL",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "[A-1] ReActor Face Swap (Restore: none)",
+      "properties": {
+        "Node name for S&R": "ReActorFaceSwap",
+        "cnr_id": "comfyui-reactor-node"
+      },
+      "widgets_values": [
+        true,
+        "inswapper_128.onnx",
+        "retinaface_resnet50",
+        "none",
+        0.85,
+        0.6,
+        "no",
+        "no",
+        "0",
+        "0",
+        1
+      ]
+    },
+    {
+      "id": 602,
+      "type": "LTX25StudioSmartFaceBlend",
+      "pos": [
+        4365,
+        80
+      ],
+      "size": [
+        605,
+        320
+      ],
+      "flags": {},
+      "order": 602,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "swapped_images",
+          "type": "IMAGE",
+          "link": 141
+        },
+        {
+          "name": "original_images",
+          "type": "IMAGE",
+          "link": 142,
+          "shape": 7
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enabled"
+          },
+          "link": null
+        },
+        {
+          "name": "max_yaw",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_yaw"
+          },
+          "link": null
+        },
+        {
+          "name": "max_pitch",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_pitch"
+          },
+          "link": null
+        },
+        {
+          "name": "max_roll",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_roll"
+          },
+          "link": null
+        },
+        {
+          "name": "blink_ear_min",
+          "type": "FLOAT",
+          "widget": {
+            "name": "blink_ear_min"
+          },
+          "link": null
+        },
+        {
+          "name": "min_det_score",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_det_score"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_smooth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temporal_smooth"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            144
+          ]
+        }
+      ],
+      "title": "[A-2] Smart Face Blend (Anti-Ghosting)",
+      "properties": {
+        "Node name for S&R": "LTX25StudioSmartFaceBlend",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        true,
+        38.0,
+        38.0,
+        85.0,
+        0.21,
+        0.68,
+        1.5
+      ]
+    },
+    {
+      "id": 611,
+      "type": "OpticalFlowLoader",
+      "pos": [
+        3730,
+        640
+      ],
+      "size": [
+        605,
+        110
+      ],
+      "flags": {},
+      "order": 611,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "OPTICAL_FLOW",
+          "type": "OPTICAL_FLOW",
+          "slot_index": 0,
+          "links": [
+            143
+          ]
+        }
+      ],
+      "title": "[B-1] RAFT Optical Flow Loader",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "OpticalFlowLoader",
+        "models": [
+          {
+            "name": "raft_large_C_T_SKHT_V2-ff5fadd5.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/optical_flow/raft_large_C_T_SKHT_V2-ff5fadd5.safetensors",
+            "directory": "optical_flow"
+          }
+        ]
+      },
+      "widgets_values": [
+        "raft_large_C_T_SKHT_V2-ff5fadd5.safetensors"
+      ]
+    },
+    {
+      "id": 612,
+      "type": "VideoDeflicker",
+      "pos": [
+        4365,
+        640
+      ],
+      "size": [
+        605,
+        170
+      ],
+      "flags": {},
+      "order": 612,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "optical_flow",
+          "type": "OPTICAL_FLOW",
+          "link": 143
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 144
+        },
+        {
+          "name": "guide",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "name": "direction",
+          "type": "COMBO",
+          "widget": {
+            "name": "direction"
+          },
+          "link": null
+        },
+        {
+          "name": "threshold",
+          "type": "FLOAT",
+          "widget": {
+            "name": "threshold"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            146
+          ]
+        }
+      ],
+      "title": "[B-2] Video Deflicker (Bidirectional)",
+      "properties": {
+        "Node name for S&R": "VideoDeflicker"
+      },
+      "widgets_values": [
+        1.0,
+        "bidirectional",
+        0.1
+      ]
+    },
+    {
+      "id": 621,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        3730,
+        970
+      ],
+      "size": [
+        390,
+        110
+      ],
+      "flags": {},
+      "order": 621,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "slot_index": 0,
+          "links": [
+            145
+          ]
+        }
+      ],
+      "title": "[C-1] Core RIFE 4.26 Loader",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "FrameInterpolationModelLoader",
+        "models": [
+          {
+            "name": "rife_v4.26.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.26.safetensors",
+            "directory": "frame_interpolation"
+          }
+        ]
+      },
+      "widgets_values": [
+        "rife_v4.26.safetensors"
+      ]
+    },
+    {
+      "id": 622,
+      "type": "FrameInterpolate",
+      "pos": [
+        4150,
+        970
+      ],
+      "size": [
+        390,
+        120
+      ],
+      "flags": {},
+      "order": 622,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 145
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 146
+        },
+        {
+          "name": "multiplier",
+          "type": "INT",
+          "widget": {
+            "name": "multiplier"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            147
+          ]
+        }
+      ],
+      "title": "[C-2] Core RIFE 2× (Extra Interp)",
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "widgets_values": [
+        2
+      ]
+    },
+    {
+      "id": 623,
+      "type": "LTX25StudioLoopSeamMaster",
+      "pos": [
+        4570,
+        970
+      ],
+      "size": [
+        400,
+        170
+      ],
+      "flags": {},
+      "order": 623,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 147
+        },
+        {
+          "name": "loop_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "loop_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "seam_frames",
+          "type": "INT",
+          "widget": {
+            "name": "seam_frames"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_tail_frames",
+          "type": "INT",
+          "widget": {
+            "name": "trim_tail_frames"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            162
+          ]
+        }
+      ],
+      "title": "[C-3] Loop Seam Master",
+      "properties": {
+        "Node name for S&R": "LTX25StudioLoopSeamMaster",
+        "cnr_id": "comfyui-ltx25-pro-studio"
+      },
+      "widgets_values": [
+        "Off",
+        8,
+        0
+      ]
+    },
+    {
+      "id": 701,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        3730,
+        1300
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 701,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            148
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            149
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            156
+          ]
+        }
+      ],
+      "title": "[D-1] ACE-Step 1.5 Turbo AIO (MIT)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "models": [
+          {
+            "name": "ace_step_1.5_turbo_aio.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/ace_step_1.5_turbo_aio.safetensors",
+            "directory": "checkpoints"
+          }
+        ]
+      },
+      "widgets_values": [
+        "ace_step_1.5_turbo_aio.safetensors"
+      ]
+    },
+    {
+      "id": 702,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [
+        4140,
+        1300
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {},
+      "order": 702,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 148
+        },
+        {
+          "name": "shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            151
+          ]
+        }
+      ],
+      "title": "[D-2] AuraFlow Shift (3.0)",
+      "properties": {
+        "Node name for S&R": "ModelSamplingAuraFlow"
+      },
+      "widgets_values": [
+        3.0
+      ]
+    },
+    {
+      "id": 703,
+      "type": "EmptyAceStep1.5LatentAudio",
+      "pos": [
+        4550,
+        1300
+      ],
+      "size": [
+        420,
+        100
+      ],
+      "flags": {},
+      "order": 703,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            154
+          ]
+        }
+      ],
+      "title": "[D-3] Empty ACE Latent",
+      "properties": {
+        "Node name for S&R": "EmptyAceStep1.5LatentAudio"
+      },
+      "widgets_values": [
+        15.0,
+        1
+      ]
+    },
+    {
+      "id": 704,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        4365,
+        1450
+      ],
+      "size": [
+        290,
+        90
+      ],
+      "flags": {},
+      "order": 704,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 150
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            153
+          ]
+        }
+      ],
+      "title": "[D-4] Zero Negative",
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": 705,
+      "type": "TextEncodeAceStepAudio1.5",
+      "pos": [
+        3730,
+        1450
+      ],
+      "size": [
+        605,
+        720
+      ],
+      "flags": {},
+      "order": 705,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 149
+        },
+        {
+          "name": "tags",
+          "type": "STRING",
+          "widget": {
+            "name": "tags"
+          },
+          "link": null
+        },
+        {
+          "name": "lyrics",
+          "type": "STRING",
+          "widget": {
+            "name": "lyrics"
+          },
+          "link": null
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "bpm",
+          "type": "INT",
+          "widget": {
+            "name": "bpm"
+          },
+          "link": null
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "widget": {
+            "name": "duration"
+          },
+          "link": null
+        },
+        {
+          "name": "timesignature",
+          "type": "COMBO",
+          "widget": {
+            "name": "timesignature"
+          },
+          "link": null
+        },
+        {
+          "name": "language",
+          "type": "COMBO",
+          "widget": {
+            "name": "language"
+          },
+          "link": null
+        },
+        {
+          "name": "keyscale",
+          "type": "COMBO",
+          "widget": {
+            "name": "keyscale"
+          },
+          "link": null
+        },
+        {
+          "name": "generate_audio_codes",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "generate_audio_codes"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg_scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg_scale"
+          },
+          "link": null
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "widget": {
+            "name": "temperature"
+          },
+          "link": null
+        },
+        {
+          "name": "top_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "top_p"
+          },
+          "link": null
+        },
+        {
+          "name": "top_k",
+          "type": "INT",
+          "widget": {
+            "name": "top_k"
+          },
+          "link": null
+        },
+        {
+          "name": "min_p",
+          "type": "FLOAT",
+          "widget": {
+            "name": "min_p"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            150,
+            152
+          ]
+        }
+      ],
+      "title": "[D-5] AI BGM Prompt",
+      "properties": {
+        "Node name for S&R": "TextEncodeAceStepAudio1.5"
+      },
+      "widgets_values": [
+        "Warm cinematic piano and soft ambient strings, cozy studio soundtrack, clean stereo mix",
+        "[Instrumental]",
+        42,
+        "randomize",
+        92,
+        15.0,
+        "4",
+        "en",
+        "C major",
+        true,
+        2.0,
+        0.85,
+        0.9,
+        0,
+        0.0
+      ]
+    },
+    {
+      "id": 706,
+      "type": "KSampler",
+      "pos": [
+        4365,
+        1590
+      ],
+      "size": [
+        605,
+        540
+      ],
+      "flags": {},
+      "order": 706,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 151
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 152
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 153
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 154
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            155
+          ]
+        }
+      ],
+      "title": "[D-6] AI BGM KSampler (8st)",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "randomize",
+        8,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 707,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        4680,
+        1450
+      ],
+      "size": [
+        290,
+        110
+      ],
+      "flags": {},
+      "order": 707,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 155
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 156
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            158
+          ]
+        }
+      ],
+      "title": "[D-7] BGM Audio Decode",
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      }
+    },
+    {
+      "id": 708,
+      "type": "LoadAudio",
+      "pos": [
+        4365,
+        2170
+      ],
+      "size": [
+        605,
+        180
+      ],
+      "flags": {},
+      "order": 708,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            159
+          ]
+        }
+      ],
+      "title": "[D-8] 📂 External Audio (MP3/WAV)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "ltx25_silence_05s.wav"
+      ]
+    },
+    {
+      "id": 631,
+      "type": "UNETLoader",
+      "pos": [
+        3730,
+        2580
+      ],
+      "size": [
+        390,
+        110
+      ],
+      "flags": {},
+      "order": 631,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            175,
+            177
+          ]
+        }
+      ],
+      "title": "[E-1] SeedVR2 3B UNET (int8-convrot)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "seedvr2_3b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "seedvr2_3b_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 632,
+      "type": "VAELoader",
+      "pos": [
+        4150,
+        2580
+      ],
+      "size": [
+        390,
+        100
+      ],
+      "flags": {},
+      "order": 632,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            173,
+            184
+          ]
+        }
+      ],
+      "title": "[E-2] SeedVR2 EMA VAE (fp16)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "seedvr2_ema_vae_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "seedvr2_ema_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 633,
+      "type": "ImageScaleBy",
+      "pos": [
+        4570,
+        2580
+      ],
+      "size": [
+        400,
+        120
+      ],
+      "flags": {},
+      "order": 633,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 170
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "scale_by",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scale_by"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            171,
+            186
+          ]
+        }
+      ],
+      "title": "[E-3] Scale 2× (bicubic)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ImageScaleBy"
+      },
+      "widgets_values": [
+        "bicubic",
+        2.0
+      ]
+    },
+    {
+      "id": 634,
+      "type": "SeedVR2Preprocess",
+      "pos": [
+        3730,
+        2740
+      ],
+      "size": [
+        390,
+        90
+      ],
+      "flags": {},
+      "order": 634,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "resized_images",
+          "type": "IMAGE",
+          "link": 171
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            172
+          ]
+        }
+      ],
+      "title": "[E-4] SeedVR2 Preprocess",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SeedVR2Preprocess"
+      }
+    },
+    {
+      "id": 635,
+      "type": "VAEEncodeTiled",
+      "pos": [
+        4150,
+        2740
+      ],
+      "size": [
+        390,
+        180
+      ],
+      "flags": {},
+      "order": 635,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 172
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 173
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            174
+          ]
+        }
+      ],
+      "title": "[E-5] VAE Encode Tiled",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAEEncodeTiled"
+      },
+      "widgets_values": [
+        512,
+        64,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 641,
+      "type": "SeedVR2TemporalChunk",
+      "pos": [
+        4570,
+        2740
+      ],
+      "size": [
+        400,
+        130
+      ],
+      "flags": {},
+      "order": 641,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 174
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        },
+        {
+          "name": "chunking_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "chunking_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chunks",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            176,
+            180
+          ]
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            182
+          ]
+        }
+      ],
+      "title": "[E-5b] ✂️ Auto Temporal Chunk",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SeedVR2TemporalChunk"
+      },
+      "widgets_values": [
+        1,
+        "auto"
+      ]
+    },
+    {
+      "id": 636,
+      "type": "SeedVR2Conditioning",
+      "pos": [
+        3730,
+        2960
+      ],
+      "size": [
+        390,
+        110
+      ],
+      "flags": {},
+      "order": 636,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 175
+        },
+        {
+          "name": "vae_conditioning",
+          "type": "LATENT",
+          "link": 176
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            178
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            179
+          ]
+        }
+      ],
+      "title": "[E-6] SeedVR2 Cond",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SeedVR2Conditioning"
+      }
+    },
+    {
+      "id": 637,
+      "type": "KSampler",
+      "pos": [
+        4150,
+        2960
+      ],
+      "size": [
+        390,
+        520
+      ],
+      "flags": {},
+      "order": 637,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 177
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 178
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 179
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 180
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            181
+          ]
+        }
+      ],
+      "title": "[E-7] SeedVR2 KSampler (1-Step)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        1,
+        1.0,
+        "euler",
+        "simple",
+        1.0
+      ]
+    },
+    {
+      "id": 642,
+      "type": "SeedVR2TemporalMerge",
+      "pos": [
+        4570,
+        2960
+      ],
+      "size": [
+        400,
+        110
+      ],
+      "flags": {},
+      "order": 642,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "latents",
+          "type": "LATENT",
+          "link": 181
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "link": 182
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            183
+          ]
+        }
+      ],
+      "title": "[E-7b] 🔗 Temporal Chunk Merge",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SeedVR2TemporalMerge"
+      }
+    },
+    {
+      "id": 638,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        3730,
+        3520
+      ],
+      "size": [
+        585,
+        180
+      ],
+      "flags": {},
+      "order": 638,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 183
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 184
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            185
+          ]
+        }
+      ],
+      "title": "[E-8] VAE Decode Tiled",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAEDecodeTiled"
+      },
+      "widgets_values": [
+        256,
+        32,
+        64,
+        8
+      ]
+    },
+    {
+      "id": 639,
+      "type": "SeedVR2PostProcessing",
+      "pos": [
+        4345,
+        3520
+      ],
+      "size": [
+        625,
+        110
+      ],
+      "flags": {},
+      "order": 639,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 185
+        },
+        {
+          "name": "original_resized_images",
+          "type": "IMAGE",
+          "link": 186
+        },
+        {
+          "name": "color_correction_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "color_correction_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            187
+          ]
+        }
+      ],
+      "title": "[E-9] Color Fix (lab)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SeedVR2PostProcessing"
+      },
+      "widgets_values": [
+        "lab"
+      ]
+    },
+    {
+      "id": 640,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        3730,
+        3740
+      ],
+      "size": [
+        920,
+        334
+      ],
+      "flags": {},
+      "order": 640,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 187
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 188,
+          "shape": 7
+        },
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": null
+        },
+        {
+          "name": "loop_count",
+          "type": "INT",
+          "widget": {
+            "name": "loop_count"
+          },
+          "link": null
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "name": "pingpong",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "pingpong"
+          },
+          "link": null
+        },
+        {
+          "name": "save_output",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_output"
+          },
+          "link": null
+        },
+        {
+          "name": "pix_fmt",
+          "type": "COMBO",
+          "widget": {
+            "name": "pix_fmt"
+          },
+          "link": null
+        },
+        {
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "save_metadata"
+          },
+          "link": null
+        },
+        {
+          "name": "trim_to_audio",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "trim_to_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "[E-10] 💎 SeedVR2 2× Output (Optional)",
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "LTX25_SeedVR2_2x",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 18,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": true,
+          "paused": false,
+          "params": {}
+        }
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      101,
+      0,
+      105,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      102,
+      0,
+      105,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      105,
+      0,
+      107,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      107,
+      0,
+      108,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      107,
+      0,
+      109,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      108,
+      0,
+      110,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      107,
+      0,
+      110,
+      1,
+      "MODEL"
+    ],
+    [
+      8,
+      109,
+      0,
+      110,
+      2,
+      "MODEL"
+    ],
+    [
+      9,
+      105,
+      0,
+      110,
+      3,
+      "MODEL"
+    ],
+    [
+      10,
+      401,
+      0,
+      420,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      404,
+      0,
+      420,
+      1,
+      "AUDIO"
+    ],
+    [
+      12,
+      105,
+      1,
+      203,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      105,
+      1,
+      220,
+      0,
+      "CLIP"
+    ],
+    [
+      14,
+      202,
+      0,
+      421,
+      0,
+      "STRING"
+    ],
+    [
+      15,
+      421,
+      0,
+      219,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      110,
+      0,
+      413,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      219,
+      0,
+      413,
+      1,
+      "STRING"
+    ],
+    [
+      18,
+      201,
+      0,
+      413,
+      2,
+      "*"
+    ],
+    [
+      19,
+      420,
+      0,
+      413,
+      3,
+      "IMAGE"
+    ],
+    [
+      20,
+      402,
+      0,
+      413,
+      4,
+      "IMAGE"
+    ],
+    [
+      21,
+      403,
+      0,
+      413,
+      5,
+      "IMAGE"
+    ],
+    [
+      22,
+      413,
+      1,
+      203,
+      1,
+      "STRING"
+    ],
+    [
+      23,
+      413,
+      2,
+      220,
+      1,
+      "STRING"
+    ],
+    [
+      24,
+      105,
+      1,
+      204,
+      0,
+      "CLIP"
+    ],
+    [
+      25,
+      203,
+      0,
+      205,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      204,
+      0,
+      205,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      207,
+      6,
+      205,
+      2,
+      "FLOAT"
+    ],
+    [
+      28,
+      220,
+      0,
+      221,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      29,
+      204,
+      0,
+      221,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      207,
+      6,
+      221,
+      2,
+      "FLOAT"
+    ],
+    [
+      31,
+      204,
+      0,
+      109,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      32,
+      204,
+      0,
+      109,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      33,
+      105,
+      0,
+      206,
+      0,
+      "MODEL"
+    ],
+    [
+      34,
+      203,
+      0,
+      206,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      35,
+      106,
+      0,
+      206,
+      2,
+      "MODEL_PATCH"
+    ],
+    [
+      36,
+      420,
+      0,
+      207,
+      0,
+      "IMAGE"
+    ],
+    [
+      37,
+      206,
+      0,
+      207,
+      1,
+      "INT"
+    ],
+    [
+      38,
+      420,
+      0,
+      406,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      402,
+      0,
+      406,
+      1,
+      "IMAGE"
+    ],
+    [
+      40,
+      403,
+      0,
+      406,
+      2,
+      "IMAGE"
+    ],
+    [
+      41,
+      406,
+      0,
+      407,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      201,
+      8,
+      407,
+      1,
+      "INT"
+    ],
+    [
+      43,
+      414,
+      0,
+      416,
+      0,
+      "IMAGE"
+    ],
+    [
+      44,
+      414,
+      0,
+      417,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      414,
+      0,
+      418,
+      0,
+      "IMAGE"
+    ],
+    [
+      46,
+      414,
+      0,
+      415,
+      0,
+      "IMAGE"
+    ],
+    [
+      47,
+      416,
+      0,
+      415,
+      1,
+      "IMAGE"
+    ],
+    [
+      48,
+      417,
+      0,
+      415,
+      2,
+      "IMAGE"
+    ],
+    [
+      49,
+      418,
+      0,
+      415,
+      3,
+      "IMAGE"
+    ],
+    [
+      50,
+      404,
+      0,
+      405,
+      0,
+      "AUDIO"
+    ],
+    [
+      51,
+      104,
+      0,
+      405,
+      1,
+      "VAE"
+    ],
+    [
+      52,
+      207,
+      0,
+      410,
+      0,
+      "INT"
+    ],
+    [
+      53,
+      207,
+      1,
+      410,
+      1,
+      "INT"
+    ],
+    [
+      54,
+      207,
+      4,
+      410,
+      2,
+      "INT"
+    ],
+    [
+      55,
+      103,
+      0,
+      411,
+      0,
+      "VAE"
+    ],
+    [
+      56,
+      407,
+      0,
+      411,
+      1,
+      "IMAGE"
+    ],
+    [
+      57,
+      410,
+      0,
+      411,
+      2,
+      "LATENT"
+    ],
+    [
+      58,
+      201,
+      6,
+      411,
+      3,
+      "FLOAT"
+    ],
+    [
+      59,
+      406,
+      3,
+      411,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      60,
+      207,
+      4,
+      412,
+      0,
+      "INT"
+    ],
+    [
+      61,
+      207,
+      6,
+      412,
+      1,
+      "FLOAT"
+    ],
+    [
+      62,
+      104,
+      0,
+      412,
+      3,
+      "VAE"
+    ],
+    [
+      63,
+      412,
+      0,
+      408,
+      0,
+      "LATENT"
+    ],
+    [
+      64,
+      405,
+      0,
+      408,
+      1,
+      "LATENT"
+    ],
+    [
+      65,
+      205,
+      0,
+      409,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      66,
+      205,
+      1,
+      409,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      67,
+      103,
+      0,
+      409,
+      2,
+      "VAE"
+    ],
+    [
+      68,
+      411,
+      0,
+      409,
+      3,
+      "LATENT"
+    ],
+    [
+      69,
+      406,
+      1,
+      409,
+      4,
+      "IMAGE"
+    ],
+    [
+      70,
+      406,
+      2,
+      409,
+      5,
+      "IMAGE"
+    ],
+    [
+      71,
+      413,
+      3,
+      409,
+      6,
+      "IMAGE"
+    ],
+    [
+      72,
+      413,
+      5,
+      409,
+      7,
+      "INT"
+    ],
+    [
+      73,
+      415,
+      0,
+      409,
+      8,
+      "IMAGE"
+    ],
+    [
+      74,
+      415,
+      1,
+      409,
+      9,
+      "FLOAT"
+    ],
+    [
+      75,
+      413,
+      0,
+      111,
+      0,
+      "MODEL"
+    ],
+    [
+      76,
+      409,
+      0,
+      111,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      77,
+      409,
+      1,
+      111,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      78,
+      420,
+      1,
+      111,
+      3,
+      "AUDIO"
+    ],
+    [
+      79,
+      104,
+      0,
+      111,
+      4,
+      "VAE"
+    ],
+    [
+      80,
+      409,
+      2,
+      211,
+      0,
+      "LATENT"
+    ],
+    [
+      81,
+      408,
+      0,
+      211,
+      1,
+      "LATENT"
+    ],
+    [
+      82,
+      111,
+      0,
+      213,
+      0,
+      "MODEL"
+    ],
+    [
+      83,
+      111,
+      1,
+      213,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      84,
+      111,
+      2,
+      213,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      85,
+      201,
+      4,
+      213,
+      3,
+      "FLOAT"
+    ],
+    [
+      86,
+      201,
+      5,
+      213,
+      4,
+      "FLOAT"
+    ],
+    [
+      87,
+      413,
+      4,
+      214,
+      0,
+      "COMBO"
+    ],
+    [
+      88,
+      201,
+      2,
+      215,
+      0,
+      "STRING"
+    ],
+    [
+      89,
+      212,
+      0,
+      216,
+      0,
+      "NOISE"
+    ],
+    [
+      90,
+      213,
+      0,
+      216,
+      1,
+      "GUIDER"
+    ],
+    [
+      91,
+      214,
+      0,
+      216,
+      2,
+      "SAMPLER"
+    ],
+    [
+      92,
+      215,
+      0,
+      216,
+      3,
+      "SIGMAS"
+    ],
+    [
+      93,
+      211,
+      0,
+      216,
+      4,
+      "LATENT"
+    ],
+    [
+      94,
+      216,
+      0,
+      217,
+      0,
+      "LATENT"
+    ],
+    [
+      95,
+      111,
+      1,
+      218,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      96,
+      111,
+      2,
+      218,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      97,
+      217,
+      0,
+      218,
+      2,
+      "LATENT"
+    ],
+    [
+      98,
+      218,
+      2,
+      301,
+      0,
+      "*"
+    ],
+    [
+      99,
+      301,
+      0,
+      303,
+      0,
+      "LATENT"
+    ],
+    [
+      100,
+      302,
+      0,
+      303,
+      1,
+      "LATENT_UPSCALE_MODEL"
+    ],
+    [
+      101,
+      103,
+      0,
+      303,
+      2,
+      "VAE"
+    ],
+    [
+      102,
+      103,
+      0,
+      304,
+      0,
+      "VAE"
+    ],
+    [
+      103,
+      407,
+      0,
+      304,
+      1,
+      "IMAGE"
+    ],
+    [
+      104,
+      303,
+      0,
+      304,
+      2,
+      "LATENT"
+    ],
+    [
+      105,
+      201,
+      7,
+      304,
+      3,
+      "FLOAT"
+    ],
+    [
+      106,
+      406,
+      3,
+      304,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      107,
+      304,
+      0,
+      305,
+      0,
+      "LATENT"
+    ],
+    [
+      108,
+      217,
+      1,
+      305,
+      1,
+      "LATENT"
+    ],
+    [
+      109,
+      201,
+      3,
+      306,
+      0,
+      "STRING"
+    ],
+    [
+      110,
+      110,
+      0,
+      308,
+      0,
+      "MODEL"
+    ],
+    [
+      111,
+      221,
+      0,
+      308,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      112,
+      221,
+      1,
+      308,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      113,
+      201,
+      4,
+      308,
+      3,
+      "FLOAT"
+    ],
+    [
+      114,
+      201,
+      5,
+      308,
+      4,
+      "FLOAT"
+    ],
+    [
+      115,
+      201,
+      1,
+      313,
+      0,
+      "COMBO"
+    ],
+    [
+      116,
+      307,
+      0,
+      309,
+      0,
+      "NOISE"
+    ],
+    [
+      117,
+      308,
+      0,
+      309,
+      1,
+      "GUIDER"
+    ],
+    [
+      118,
+      313,
+      0,
+      309,
+      2,
+      "SAMPLER"
+    ],
+    [
+      119,
+      306,
+      0,
+      309,
+      3,
+      "SIGMAS"
+    ],
+    [
+      120,
+      305,
+      0,
+      309,
+      4,
+      "LATENT"
+    ],
+    [
+      121,
+      309,
+      0,
+      310,
+      0,
+      "LATENT"
+    ],
+    [
+      122,
+      221,
+      0,
+      314,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      123,
+      221,
+      1,
+      314,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      124,
+      310,
+      0,
+      314,
+      2,
+      "LATENT"
+    ],
+    [
+      125,
+      314,
+      2,
+      312,
+      0,
+      "LATENT"
+    ],
+    [
+      126,
+      311,
+      0,
+      312,
+      1,
+      "LATENT_UPSCALE_MODEL"
+    ],
+    [
+      127,
+      103,
+      0,
+      312,
+      2,
+      "VAE"
+    ],
+    [
+      128,
+      218,
+      2,
+      208,
+      0,
+      "LATENT"
+    ],
+    [
+      129,
+      217,
+      1,
+      208,
+      1,
+      "LATENT"
+    ],
+    [
+      130,
+      314,
+      2,
+      208,
+      2,
+      "LATENT"
+    ],
+    [
+      131,
+      310,
+      1,
+      208,
+      3,
+      "LATENT"
+    ],
+    [
+      132,
+      312,
+      0,
+      208,
+      4,
+      "LATENT"
+    ],
+    [
+      133,
+      208,
+      0,
+      320,
+      0,
+      "*"
+    ],
+    [
+      134,
+      320,
+      0,
+      321,
+      0,
+      "LATENT"
+    ],
+    [
+      135,
+      103,
+      0,
+      321,
+      1,
+      "VAE"
+    ],
+    [
+      136,
+      208,
+      1,
+      322,
+      0,
+      "LATENT"
+    ],
+    [
+      137,
+      104,
+      0,
+      322,
+      1,
+      "VAE"
+    ],
+    [
+      138,
+      321,
+      0,
+      323,
+      0,
+      "IMAGE"
+    ],
+    [
+      139,
+      323,
+      0,
+      601,
+      0,
+      "IMAGE"
+    ],
+    [
+      140,
+      406,
+      4,
+      601,
+      1,
+      "IMAGE"
+    ],
+    [
+      141,
+      601,
+      0,
+      602,
+      0,
+      "IMAGE"
+    ],
+    [
+      142,
+      323,
+      0,
+      602,
+      1,
+      "IMAGE"
+    ],
+    [
+      143,
+      611,
+      0,
+      612,
+      0,
+      "OPTICAL_FLOW"
+    ],
+    [
+      144,
+      602,
+      0,
+      612,
+      1,
+      "IMAGE"
+    ],
+    [
+      145,
+      621,
+      0,
+      622,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      146,
+      612,
+      0,
+      622,
+      1,
+      "IMAGE"
+    ],
+    [
+      147,
+      622,
+      0,
+      623,
+      0,
+      "IMAGE"
+    ],
+    [
+      148,
+      701,
+      0,
+      702,
+      0,
+      "MODEL"
+    ],
+    [
+      149,
+      701,
+      1,
+      705,
+      0,
+      "CLIP"
+    ],
+    [
+      150,
+      705,
+      0,
+      704,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      151,
+      702,
+      0,
+      706,
+      0,
+      "MODEL"
+    ],
+    [
+      152,
+      705,
+      0,
+      706,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      153,
+      704,
+      0,
+      706,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      154,
+      703,
+      0,
+      706,
+      3,
+      "LATENT"
+    ],
+    [
+      155,
+      706,
+      0,
+      707,
+      0,
+      "LATENT"
+    ],
+    [
+      156,
+      701,
+      2,
+      707,
+      1,
+      "VAE"
+    ],
+    [
+      157,
+      322,
+      0,
+      209,
+      0,
+      "AUDIO"
+    ],
+    [
+      158,
+      707,
+      0,
+      209,
+      1,
+      "AUDIO"
+    ],
+    [
+      159,
+      708,
+      0,
+      209,
+      2,
+      "AUDIO"
+    ],
+    [
+      160,
+      404,
+      0,
+      209,
+      3,
+      "AUDIO"
+    ],
+    [
+      161,
+      207,
+      5,
+      209,
+      5,
+      "FLOAT"
+    ],
+    [
+      162,
+      623,
+      0,
+      801,
+      0,
+      "IMAGE"
+    ],
+    [
+      163,
+      209,
+      0,
+      801,
+      1,
+      "AUDIO"
+    ],
+    [
+      164,
+      801,
+      0,
+      802,
+      0,
+      "IMAGE"
+    ],
+    [
+      165,
+      209,
+      0,
+      802,
+      1,
+      "AUDIO"
+    ],
+    [
+      166,
+      406,
+      5,
+      408,
+      2,
+      "STRING"
+    ],
+    [
+      167,
+      406,
+      5,
+      409,
+      10,
+      "STRING"
+    ],
+    [
+      168,
+      406,
+      5,
+      413,
+      6,
+      "STRING"
+    ],
+    [
+      169,
+      406,
+      5,
+      415,
+      4,
+      "STRING"
+    ],
+    [
+      170,
+      801,
+      0,
+      633,
+      0,
+      "IMAGE"
+    ],
+    [
+      171,
+      633,
+      0,
+      634,
+      0,
+      "IMAGE"
+    ],
+    [
+      172,
+      634,
+      0,
+      635,
+      0,
+      "IMAGE"
+    ],
+    [
+      173,
+      632,
+      0,
+      635,
+      1,
+      "VAE"
+    ],
+    [
+      174,
+      635,
+      0,
+      641,
+      0,
+      "LATENT"
+    ],
+    [
+      175,
+      631,
+      0,
+      636,
+      0,
+      "MODEL"
+    ],
+    [
+      176,
+      641,
+      0,
+      636,
+      1,
+      "LATENT"
+    ],
+    [
+      177,
+      631,
+      0,
+      637,
+      0,
+      "MODEL"
+    ],
+    [
+      178,
+      636,
+      0,
+      637,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      179,
+      636,
+      1,
+      637,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      180,
+      641,
+      0,
+      637,
+      3,
+      "LATENT"
+    ],
+    [
+      181,
+      637,
+      0,
+      642,
+      0,
+      "LATENT"
+    ],
+    [
+      182,
+      641,
+      1,
+      642,
+      1,
+      "INT"
+    ],
+    [
+      183,
+      642,
+      0,
+      638,
+      0,
+      "LATENT"
+    ],
+    [
+      184,
+      632,
+      0,
+      638,
+      1,
+      "VAE"
+    ],
+    [
+      185,
+      638,
+      0,
+      639,
+      0,
+      "IMAGE"
+    ],
+    [
+      186,
+      633,
+      0,
+      639,
+      1,
+      "IMAGE"
+    ],
+    [
+      187,
+      639,
+      0,
+      640,
+      0,
+      "IMAGE"
+    ],
+    [
+      188,
+      209,
+      0,
+      640,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "📸 [STEP 0] Input Media & 8-Mode Selector (incl. V2V)",
+      "bounding": [
+        0,
+        0,
+        960,
+        3100
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "🎛️ ★ CENTRAL CONTROL TOWER (STEP 1–5) ★",
+      "bounding": [
+        1020,
+        0,
+        1260,
+        2800
+      ],
+      "color": "#2b7a78",
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "🎬 Final Master Output & Preview",
+      "bounding": [
+        2340,
+        0,
+        1300,
+        2800
+      ],
+      "color": "#9b2c2c",
+      "flags": {}
+    },
+    {
+      "id": 11,
+      "title": "🔧 [Internal] Keyframe · Guide · Latent Prep",
+      "bounding": [
+        0,
+        3140,
+        960,
+        1140
+      ],
+      "color": "#4a5568",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "👑 [Zone 1] LTX-2.5 Engine Room · Gemma4-12B · LoRA · Accel/NAG",
+      "bounding": [
+        0,
+        4330,
+        960,
+        1360
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 12,
+      "title": "⚙️ [Stage 1] Encoding · Conditioning · 8-Step Sampler",
+      "bounding": [
+        1020,
+        2840,
+        1260,
+        1580
+      ],
+      "color": "#3182ce",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "👑 [Stage 2] Native 2× Spatial & Temporal (48fps) · Dual CropGuides & Decode",
+      "bounding": [
+        2340,
+        2840,
+        1260,
+        1540
+      ],
+      "color": "#b57600",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "👤 [Option A] Face Lock · Anti-Ghosting (ReActor + SmartFaceBlend · Default OFF)",
+      "bounding": [
+        3700,
+        0,
+        1300,
+        510
+      ],
+      "color": "#2c5282",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "✨ [Option B] Optical Flow Deflicker (VideoDeflicker RAFT · Default OFF)",
+      "bounding": [
+        3700,
+        560,
+        1300,
+        280
+      ],
+      "color": "#1f6f54",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "⚡ [Option C] Extra Interp & Loop Seam (RIFE 4.26 + LoopSeamMaster · Default OFF)",
+      "bounding": [
+        3700,
+        890,
+        1300,
+        280
+      ],
+      "color": "#b7791f",
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "🔊 [Option D] AI BGM · External Audio (ACE-Step 1.5 · Default OFF)",
+      "bounding": [
+        3700,
+        1220,
+        1300,
+        1240
+      ],
+      "color": "#553c9a",
+      "flags": {}
+    },
+    {
+      "id": 13,
+      "title": "💎 [Option E] SeedVR2 2× Pixel VSR (Dedicated Output · Default OFF)",
+      "bounding": [
+        3700,
+        2510,
+        1300,
+        1640
+      ],
+      "color": "#0d9488",
+      "flags": {}
+    },
+    {
+      "id": 14,
+      "title": "🎤 [Option F] Multi-Shot Voice Lock (LTXVReferenceAudio · Default OFF)",
+      "bounding": [
+        1020,
+        4470,
+        1260,
+        320
+      ],
+      "color": "#b83280",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [
+        80,
+        520
+      ]
+    },
+    "frontendVersion": "1.20.0"
+  },
+  "version": 0.4
+}
