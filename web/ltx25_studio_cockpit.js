@@ -1530,15 +1530,15 @@ app.registerExtension({
         }
     },
     setup() {
-        const origQueue = app.queuePrompt?.bind(app);
-        if (origQueue && !app._ltx25CockpitGuardInstalled) {
+        if (typeof app.queuePrompt === "function" && !app._ltx25CockpitGuardInstalled) {
             app._ltx25CockpitGuardInstalled = true;
-            app.queuePrompt = async function (...args) {
+            const origQueue = app.queuePrompt;
+            app.queuePrompt = async function () {
                 try {
                     ensureIngredientRouterAlwaysActive(app.graph);
                     syncOutputFps(app.graph);
                 } catch (_err) {}
-                return origQueue(...args);
+                return origQueue.apply(app, arguments);
             };
         }
     },

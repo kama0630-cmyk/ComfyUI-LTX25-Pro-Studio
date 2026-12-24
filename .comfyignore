@@ -5,3 +5,5 @@ __pycache__
 .DS_Store
 thumbs.db
 assets/*.mp4
+CIVITAI_RED_DESCRIPTION.md
+node.zip
